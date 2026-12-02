@@ -19,7 +19,7 @@ export default async function AdminOrdersPage() {
           Manajemen Transaksi &amp; Order
         </h1>
         <p className="text-sm text-slate-500">
-          Verifikasi status pembayaran Midtrans secara real-time, aktivasi
+          Verifikasi status pembayaran Manjo secara real-time, aktivasi
           manual, atau proses refund pesanan siswa.
         </p>
       </div>

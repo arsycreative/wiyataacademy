@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
 import crypto from "crypto";
 
+import {
+  formatManjoAmountDecimal,
+  formatManjoTimestamp,
+  signManjoB2bToken,
+  signManjoSnapService,
+  verifyManjoQrisWebhookSignature,
+} from "@/lib/manjo";
 import { PRODUCTS, getProduct } from "@/modules/payment/domain/products";
-import { verifyMidtransSignature } from "@/lib/midtrans";
+import {
+  mapManjoQrisStatus,
+  mapManjoVaStatus,
+} from "@/modules/payment/domain/status";
 
 describe("Payment Domain & Products", () => {
   it("contains valid products with correct prices", () => {
@@ -18,33 +28,101 @@ describe("Payment Domain & Products", () => {
   });
 });
 
-describe("verifyMidtransSignature", () => {
-  it("verifies SHA-512 signature matching orderId, statusCode, grossAmount, serverKey", () => {
-    const orderId = "TEST-ORDER-123";
-    const statusCode = "200";
-    const grossAmount = "299000.00";
-    const serverKey = process.env.MIDTRANS_SERVER_KEY ?? "";
+describe("Manjo Status Mapping", () => {
+  it("maps Manjo VA numeric callback status values correctly", () => {
+    expect(mapManjoVaStatus(0)).toEqual({ status: "pending", label: "Pending" });
+    expect(mapManjoVaStatus(1)).toEqual({ status: "failed", label: "Reject" });
+    expect(mapManjoVaStatus(2)).toEqual({ status: "cancelled", label: "Cancel" });
+    expect(mapManjoVaStatus(3)).toEqual({ status: "expired", label: "Expired" });
+    expect(mapManjoVaStatus(4)).toEqual({ status: "pending", label: "Obscure" });
+    expect(mapManjoVaStatus(5)).toEqual({ status: "paid", label: "Completed" });
+  });
 
-    const expectedSignature = crypto
-      .createHash("sha512")
-      .update(`${orderId}${statusCode}${grossAmount}${serverKey}`)
-      .digest("hex");
+  it("maps Manjo QRIS Query and Notification status values correctly", () => {
+    expect(mapManjoQrisStatus("00", "Success", "query")).toBe("paid");
+    expect(mapManjoQrisStatus("03", "Pending", "query")).toBe("pending");
+    expect(mapManjoQrisStatus("04", "Refunded", "query")).toBe("refunded");
+    expect(mapManjoQrisStatus("05", "Canceled", "query")).toBe("cancelled");
+    expect(mapManjoQrisStatus("06", "Failed", "query")).toBe("failed");
 
-    const isValid = verifyMidtransSignature(
-      orderId,
-      statusCode,
-      grossAmount,
-      expectedSignature,
-    );
-    expect(isValid).toBe(true);
-
-    const isInvalid = verifyMidtransSignature(
-      orderId,
-      statusCode,
-      grossAmount,
-      "wrong-signature",
-    );
-    expect(isInvalid).toBe(false);
+    // Notification endpoint (handles both code & SUCCESS desc)
+    expect(mapManjoQrisStatus("00", undefined, "notify")).toBe("paid");
+    expect(mapManjoQrisStatus("03", undefined, "notify")).toBe("paid");
+    expect(mapManjoQrisStatus("06", "SUCCESS", "notify")).toBe("paid");
+    expect(mapManjoQrisStatus("04", undefined, "notify")).toBe("pending");
   });
 });
 
+describe("Manjo Cryptography & Formatting", () => {
+  it("formats WIB timestamp and IDR amount per Manjo SNAP spec", () => {
+    const fixedDate = new Date("2026-12-02T14:30:05.000Z");
+    expect(formatManjoTimestamp(fixedDate)).toBe("2026-12-02T21:30:05+07:00");
+    expect(formatManjoAmountDecimal(299000)).toBe("299000.00");
+  });
+
+  it("signs B2B Access Token with RSASSA-PKCS1-v1_5 SHA-256 lowercase hex (512 chars for 2048-bit RSA)", () => {
+    const { privateKey, publicKey } = crypto.generateKeyPairSync("rsa", {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: "spki", format: "pem" },
+      privateKeyEncoding: { type: "pkcs8", format: "pem" },
+    });
+
+    const clientKey = "EP9613058999";
+    const timestamp = "2026-12-02T21:30:05+07:00";
+    const sigHex = signManjoB2bToken(clientKey, timestamp, privateKey);
+
+    expect(sigHex).toMatch(/^[0-9a-f]{512}$/);
+
+    const verifier = crypto.createVerify("RSA-SHA256");
+    verifier.update(`${clientKey}|${timestamp}`, "utf8");
+    verifier.end();
+    expect(verifier.verify(publicKey, Buffer.from(sigHex, "hex"))).toBe(true);
+  });
+
+  it("signs and verifies QRIS SNAP HMAC-SHA512 webhook signature", () => {
+    const clientSecret = "uat-secret-12345";
+    const accessToken = "eyJhbGciOiJIUzI1NiJ9.dummy";
+    const timestamp = "2026-12-02T21:35:00+07:00";
+    const endpointPath = "/v1.0/qr/qr-mpm-notify";
+    const bodyObj = {
+      originalReferenceNo: "A0000021383",
+      originalPartnerReferenceNo: "WA-SKD-INTENSIF-12345678",
+      latestTransactionStatus: "00",
+      transactionStatusDesc: "SUCCESS",
+    };
+    const minifiedBody = JSON.stringify(bodyObj);
+
+    const expectedSig = signManjoSnapService({
+      httpMethod: "POST",
+      endpointUrl: endpointPath,
+      accessToken,
+      minifiedBody,
+      timestamp,
+      clientSecret,
+    });
+
+    expect(
+      verifyManjoQrisWebhookSignature({
+        httpMethod: "POST",
+        endpointPath,
+        accessToken,
+        rawOrMinifiedBody: JSON.stringify(bodyObj, null, 2),
+        timestamp,
+        receivedSignature: expectedSig,
+        clientSecret,
+      }),
+    ).toBe(true);
+
+    expect(
+      verifyManjoQrisWebhookSignature({
+        httpMethod: "POST",
+        endpointPath,
+        accessToken,
+        rawOrMinifiedBody: minifiedBody,
+        timestamp,
+        receivedSignature: "deadbeef",
+        clientSecret,
+      }),
+    ).toBe(false);
+  });
+});

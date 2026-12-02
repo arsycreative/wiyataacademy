@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { coreApi } from "@/lib/midtrans";
+import { isManjoQrisConfigured, queryManjoQrisStatus } from "@/lib/manjo";
 import {
   buildDailyRevenueSeries,
   buildProductRevenueBreakdown,
@@ -17,7 +17,7 @@ import {
 import type { UserRole } from "@/modules/auth/application/ports";
 import { getProduct } from "@/modules/payment/domain/products";
 import {
-  mapMidtransTransactionStatus,
+  mapManjoQrisStatus,
   type OrderStatus,
 } from "@/modules/payment/domain/status";
 import {
@@ -52,6 +52,8 @@ type OrderRow = {
   midtrans_transaction_id: string | null;
   midtrans_status: string | null;
   paid_at: string | null;
+  expired_at?: string | null;
+  metadata?: Record<string, unknown> | null;
   created_at: string;
 };
 
@@ -65,13 +67,6 @@ type SubscriptionRow = {
   starts_at: string;
   expires_at: string | null;
 };
-
-interface MidtransStatusPayload {
-  transaction_status?: string;
-  fraud_status?: string;
-  payment_type?: string;
-  transaction_id?: string;
-}
 
 async function getAdminDbClient(): Promise<{
   client: SupabaseClient;
@@ -424,62 +419,131 @@ export async function listAdminUsers(options?: {
   return { users, schemaMissing: false };
 }
 
-export async function syncOrderWithMidtrans(orderId: string): Promise<{
+export async function syncOrderWithManjo(orderId: string): Promise<{
   status: OrderStatus;
-  midtransStatus: string;
+  gatewayStatus: string;
 }> {
   const { client } = await getAdminDbClient();
 
   const { data: order, error: findError } = await client
     .from("orders")
-    .select("order_id, user_id, product_id, status")
+    .select(
+      "order_id, user_id, product_id, status, payment_method, midtrans_transaction_id, midtrans_status, expired_at, metadata",
+    )
     .eq("order_id", orderId)
-    .maybeSingle<Pick<OrderRow, "order_id" | "user_id" | "product_id" | "status">>();
+    .maybeSingle<
+      Pick<
+        OrderRow,
+        | "order_id"
+        | "user_id"
+        | "product_id"
+        | "status"
+        | "payment_method"
+        | "midtrans_transaction_id"
+        | "midtrans_status"
+        | "expired_at"
+        | "metadata"
+      >
+    >();
 
   if (findError || !order) {
     throw new Error(`Order ${orderId} tidak ditemukan.`);
   }
 
-  const response = (await coreApi.transaction.status(
-    orderId,
-  )) as MidtransStatusPayload;
+  const meta = (order.metadata ?? {}) as Record<string, unknown>;
+  const channel =
+    meta.channel === "qris" || order.payment_method === "manjo_qris"
+      ? "qris"
+      : "va";
 
-  const midtransStatus = response.transaction_status ?? "pending";
-  const mappedStatus = mapMidtransTransactionStatus(
-    midtransStatus,
-    response.fraud_status,
-  );
+  if (channel === "qris") {
+    if (!isManjoQrisConfigured()) {
+      throw new Error(
+        "Kredensial Manjo QRIS SNAP belum dikonfigurasi untuk query status.",
+      );
+    }
 
-  const patch: Record<string, unknown> = {
-    status: mappedStatus,
-    midtrans_status: midtransStatus,
-    updated_at: new Date().toISOString(),
+    const originalReferenceNo =
+      typeof meta.reference_no === "string" && meta.reference_no
+        ? meta.reference_no
+        : order.midtrans_transaction_id ?? "";
+
+    if (!originalReferenceNo) {
+      throw new Error("Reference number Manjo QRIS tidak ditemukan pada order ini.");
+    }
+
+    const response = await queryManjoQrisStatus({
+      originalReferenceNo,
+      originalPartnerReferenceNo: order.order_id,
+      originalExternalId:
+        typeof meta.external_id === "string" ? meta.external_id : undefined,
+    });
+
+    const mappedStatus = mapManjoQrisStatus(
+      response.latestTransactionStatus,
+      response.transactionStatusDesc,
+      "query",
+    );
+    const gatewayStatus = `QRIS:${response.latestTransactionStatus}:${response.transactionStatusDesc}`;
+
+    const patch: Record<string, unknown> = {
+      status: mappedStatus,
+      midtrans_status: gatewayStatus,
+      updated_at: new Date().toISOString(),
+    };
+
+    if (mappedStatus === "paid") {
+      patch.paid_at = response.paidTime ?? new Date().toISOString();
+    }
+
+    const { error: updateError } = await client
+      .from("orders")
+      .update(patch)
+      .eq("order_id", orderId);
+
+    if (updateError) {
+      throw new Error(`Gagal memperbarui status order: ${updateError.message}`);
+    }
+
+    if (mappedStatus === "paid") {
+      await upsertActiveSubscription(
+        client,
+        order.user_id,
+        orderId,
+        order.product_id,
+      );
+    }
+
+    return { status: mappedStatus, gatewayStatus };
+  }
+
+  // Untuk Manjo Virtual Account, status diperbarui otomatis melalui VA Payment Callback.
+  // Cek apakah sudah melewati expired_at bila masih pending.
+  const expiredAt =
+    order.expired_at ??
+    (typeof meta.expired_date === "string" ? meta.expired_date : null);
+
+  if (
+    order.status === "pending" &&
+    expiredAt &&
+    Date.now() > new Date(expiredAt).getTime()
+  ) {
+    await client
+      .from("orders")
+      .update({
+        status: "expired",
+        midtrans_status: "VA:3:Expired",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("order_id", orderId);
+
+    return { status: "expired", gatewayStatus: "VA:3:Expired" };
+  }
+
+  return {
+    status: order.status as OrderStatus,
+    gatewayStatus: order.midtrans_status ?? `VA:${order.status}`,
   };
-
-  if (response.payment_type) {
-    patch.payment_method = response.payment_type;
-  }
-  if (response.transaction_id) {
-    patch.midtrans_transaction_id = response.transaction_id;
-  }
-  if (mappedStatus === "paid") {
-    patch.paid_at = new Date().toISOString();
-  }
-
-  const { error: updateError } = await client
-    .from("orders")
-    .update(patch)
-    .eq("order_id", orderId);
-
-  if (updateError) {
-    throw new Error(`Gagal memperbarui status order: ${updateError.message}`);
-  }
-
-  if (mappedStatus === "paid") {
-    await upsertActiveSubscription(client, order.user_id, orderId, order.product_id);
-  }
-
-  return { status: mappedStatus, midtransStatus };
 }
 
 export async function updateOrderStatusManually(

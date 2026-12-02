@@ -10,7 +10,7 @@ import { APP_ROUTES } from "@/shared/constants/app";
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan, Kebijakan Privasi, dan Pengembalian Dana",
   description:
-    "Informasi hukum, kepemilikan platform oleh Arsy Studio, ketentuan transaksi pembayaran Midtrans, dan kebijakan pengembalian dana Wiyata Edu.",
+    "Informasi hukum, kepemilikan platform oleh Arsy Studio, ketentuan transaksi pembayaran Manjo, dan kebijakan pengembalian dana Wiyata Edu.",
 };
 
 export default function TermsAndRefundPage() {
@@ -76,20 +76,20 @@ export default function TermsAndRefundPage() {
             <section className="space-y-3">
               <div className="flex items-center gap-2 text-lg font-bold text-slate-950">
                 <CreditCard className="size-5 text-blue-600" aria-hidden />
-                <h2>2. Ketentuan Transaksi &amp; Gerbang Pembayaran (Midtrans)</h2>
+                <h2>2. Ketentuan Transaksi &amp; Gerbang Pembayaran (Manjo)</h2>
               </div>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
-                  Seluruh transaksi pembayaran untuk paket belajar Wiyata Edu ditagihkan atas nama merchant <strong>Arsy Studio</strong> dan diproses secara aman melalui gerbang pembayaran berlisensi Bank Indonesia, <strong>Midtrans (PT Midtrans)</strong>.
+                  Seluruh transaksi pembayaran untuk paket belajar Wiyata Edu ditagihkan atas nama merchant <strong>Arsy Studio</strong> dan diproses secara aman melalui gerbang pembayaran resmi <strong>Manjo (PT Manjo Teknologi Indonesia)</strong>.
                 </li>
                 <li>
-                  Metode pembayaran resmi yang didukung meliputi Virtual Account (BCA, BNI, BRI, Mandiri, Permata), QRIS (GoPay, ShopeePay, OVO, Dana, LinkAja), dan Kartu Kredit/Debit (Visa / Mastercard).
+                  Metode pembayaran resmi yang didukung meliputi Virtual Account Dynamic Close Amount (Bank Mandiri, BRI, CIMB Niaga, Permata, BSI) serta QRIS (GoPay, ShopeePay, OVO, DANA, LinkAja, dan Mobile Banking).
                 </li>
                 <li>
                   Harga yang tertera pada halaman <Link href="/paket" className="text-blue-700 underline font-semibold">Paket Belajar</Link> adalah harga final dalam mata uang Rupiah (IDR). Tidak ada pungutan tersembunyi.
                 </li>
                 <li>
-                  Setelah pembayaran berhasil diverifikasi oleh sistem Midtrans, akses paket belajar digital Anda akan aktif secara instan dan otomatis tanpa perlu verifikasi manual.
+                  Setelah pembayaran berhasil diverifikasi oleh sistem Manjo, akses paket belajar digital Anda akan aktif secara instan dan otomatis tanpa perlu verifikasi manual.
                 </li>
               </ul>
             </section>
@@ -111,7 +111,7 @@ export default function TermsAndRefundPage() {
                   <strong>Gangguan Sistem / Duplikasi Transaksi:</strong> Jika terjadi kesalahan teknis seperti pemotongan saldo ganda (*double charge*) atau akses gagal aktif akibat kendala sistem, Arsy Studio akan memproses pengembalian dana 100% atau mengaktifkan pesanan secara manual dalam waktu 1x24 jam kerja.
                 </li>
                 <li>
-                  <strong>Cara Pengajuan Refund:</strong> Kirimkan email ke <a href="mailto:support@wiyataacademy.com" className="text-blue-700 underline font-medium">support@wiyataacademy.com</a> dengan subjek <code>Pengajuan Refund - [Order ID]</code> disertai bukti transaksi Midtrans dan alasan pengajuan. Tim Arsy Studio akan memverifikasi dan memproses permohonan dalam waktu 3–5 hari kerja.
+                  <strong>Cara Pengajuan Refund:</strong> Kirimkan email ke <a href="mailto:support@wiyataacademy.com" className="text-blue-700 underline font-medium">support@wiyataacademy.com</a> dengan subjek <code>Pengajuan Refund - [Order ID]</code> disertai bukti transaksi Manjo dan alasan pengajuan. Tim Arsy Studio akan memverifikasi dan memproses permohonan dalam waktu 3–5 hari kerja.
                 </li>
               </ul>
             </section>
@@ -126,7 +126,7 @@ export default function TermsAndRefundPage() {
                 Kami menghormati privasi Anda. Data pengguna seperti nama, alamat email, dan riwayat pengerjaan soal hanya digunakan untuk keperluan operasional akun, personalisasi analitik belajar, dan pengiriman notifikasi transaksi.
               </p>
               <p>
-                Arsy Studio <strong>tidak pernah menyimpan</strong> data sensitif perbankan pengguna (seperti nomor lengkap kartu kredit atau kode CVV). Semua proses transmisi data keuangan dienkripsi menggunakan protokol SSL 256-bit dan ditangani langsung oleh sistem tersertifikasi PCI-DSS milik Midtrans.
+                Arsy Studio <strong>tidak pernah menyimpan</strong> data sensitif perbankan pengguna. Semua proses transmisi data pembayaran dienkripsi menggunakan protokol HTTPS/TLS dan ditangani langsung oleh sistem keamanan gerbang pembayaran resmi Manjo.
               </p>
             </section>
 

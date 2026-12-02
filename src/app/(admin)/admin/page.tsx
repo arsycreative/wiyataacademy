@@ -31,7 +31,7 @@ export default async function AdminOverviewPage() {
             Ringkasan Operasional
           </h1>
           <p className="text-sm text-slate-500">
-            Pantau pendapatan Midtrans, status transaksi, dan pertumbuhan siswa
+            Pantau pendapatan Manjo, status transaksi, dan pertumbuhan siswa
             Wiyata Edu.
           </p>
         </div>
@@ -59,7 +59,7 @@ export default async function AdminOverviewPage() {
               <code className="rounded bg-amber-100 px-1 py-0.5">
                 is_admin()
               </code>
-              . Untuk performa dan kehandalan penuh webhook Midtrans, pastikan{" "}
+              . Untuk performa dan kehandalan penuh webhook Manjo, pastikan{" "}
               <code className="rounded bg-amber-100 px-1 py-0.5">
                 SUPABASE_SERVICE_ROLE_KEY
               </code>{" "}

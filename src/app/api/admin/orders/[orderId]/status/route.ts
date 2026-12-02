@@ -3,19 +3,26 @@ import { z } from "zod";
 
 import { requireAdminApi } from "@/modules/admin/infrastructure/admin-guard.server";
 import {
-  syncOrderWithMidtrans,
+  syncOrderWithManjo,
   updateOrderStatusManually,
 } from "@/modules/admin/infrastructure/admin-repository.server";
 
 export const dynamic = "force-dynamic";
 
 const orderActionSchema = z.discriminatedUnion("action", [
-  z.object({
-    action: z.literal("sync_midtrans"),
-  }),
+  z.object({ action: z.literal("sync_manjo") }),
+  z.object({ action: z.literal("sync_gateway") }),
+  z.object({ action: z.literal("sync_midtrans") }),
   z.object({
     action: z.literal("set_status"),
-    status: z.enum(["pending", "paid", "failed", "expired", "cancelled", "refunded"]),
+    status: z.enum([
+      "pending",
+      "paid",
+      "failed",
+      "expired",
+      "cancelled",
+      "refunded",
+    ]),
   }),
 ]);
 
@@ -38,23 +45,23 @@ export async function POST(
       );
     }
 
-    if (parsed.data.action === "sync_midtrans") {
-      const result = await syncOrderWithMidtrans(orderId);
+    if (parsed.data.action === "set_status") {
+      await updateOrderStatusManually(orderId, parsed.data.status);
       return NextResponse.json({
         ok: true,
-        status: result.status,
-        midtransStatus: result.midtransStatus,
+        status: parsed.data.status,
       });
     }
 
-    await updateOrderStatusManually(orderId, parsed.data.status);
+    const result = await syncOrderWithManjo(orderId);
     return NextResponse.json({
       ok: true,
-      status: parsed.data.status,
+      status: result.status,
+      gatewayStatus: result.gatewayStatus,
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Terjadi kesalahan server.";
+    const message =
+      err instanceof Error ? err.message : "Terjadi kesalahan server.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
-

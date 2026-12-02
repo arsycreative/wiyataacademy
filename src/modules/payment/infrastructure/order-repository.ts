@@ -23,11 +23,14 @@ export interface OrderRecord {
   voucher_code?: string | null;
   status: string;
   payment_method?: string;
+  /** Menyimpan ID transaksi eksternal gateway (Manjo trx_id / referenceNo) */
   midtrans_transaction_id?: string;
+  /** Menyimpan status mentah dari payment gateway (Manjo status) */
   midtrans_status?: string;
   snap_token?: string;
   snap_redirect_url?: string;
   paid_at?: string;
+  expired_at?: string | null;
   created_at?: string;
   metadata?: Record<string, unknown>;
 }
@@ -58,9 +61,35 @@ export async function getOrderByOrderId(
     .from("orders")
     .select("*")
     .eq("order_id", orderId)
-    .single();
-  if (error) return null;
+    .maybeSingle();
+  if (error || !data) return null;
   return data as OrderRecord;
+}
+
+/**
+ * Mencari order berdasarkan ID transaksi gateway (Manjo VA `trx_id` atau QRIS `referenceNo`).
+ */
+export async function getOrderByGatewayTrxId(
+  trxId: string,
+): Promise<OrderRecord | null> {
+  if (!trxId) return null;
+  const admin = getAdminClient();
+
+  const { data: byCol } = await admin
+    .from("orders")
+    .select("*")
+    .eq("midtrans_transaction_id", trxId)
+    .maybeSingle();
+
+  if (byCol) return byCol as OrderRecord;
+
+  const { data: byMeta } = await admin
+    .from("orders")
+    .select("*")
+    .contains("metadata", { trx_id: trxId })
+    .maybeSingle();
+
+  return (byMeta as OrderRecord | null) ?? null;
 }
 
 export async function getUserOrders(userId: string): Promise<OrderRecord[]> {
@@ -111,4 +140,3 @@ export async function hasActiveSubscription(
     .maybeSingle();
   return !!data;
 }
-

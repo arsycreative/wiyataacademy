@@ -159,10 +159,26 @@ export function AccountBillingSection({
                       {formatIdr(order.amount)}
                     </td>
                     <td className="py-2.5 pr-3 text-slate-500">
-                      {order.payment_method ?? "—"}
+                      {order.payment_method
+                        ? order.payment_method.startsWith("manjo_va_")
+                          ? `Manjo VA (${order.payment_method.replace("manjo_va_", "").toUpperCase()})`
+                          : order.payment_method === "manjo_qris"
+                            ? "Manjo QRIS"
+                            : order.payment_method
+                        : "—"}
                     </td>
                     <td className="py-2.5 pr-3">
-                      <OrderStatusBadge status={order.status as OrderStatus} />
+                      <div className="flex items-center gap-2">
+                        <OrderStatusBadge status={order.status as OrderStatus} />
+                        {order.status === "pending" && (
+                          <Link
+                            href={`/payment/pay/${encodeURIComponent(order.order_id)}`}
+                            className="text-[11px] font-semibold text-blue-600 underline hover:text-blue-800"
+                          >
+                            Bayar
+                          </Link>
+                        )}
+                      </div>
                     </td>
                     <td className="py-2.5 text-slate-500">
                       {formatShortDateTime(order.created_at)}

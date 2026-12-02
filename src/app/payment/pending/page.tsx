@@ -52,20 +52,32 @@ export default async function PaymentPendingPage({ searchParams }: PendingPagePr
           </div>
 
           <p className="mt-4 text-xs text-slate-500">
-            Setelah pembayaran selesai, sistem Midtrans akan otomatis mengaktifkan paket belajar
-            Anda dalam hitungan detik.
+            Setelah pembayaran selesai, sistem Manjo akan otomatis mengirimkan notifikasi dan
+            mengaktifkan paket belajar Anda dalam hitungan detik.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button
-              asChild
-              className="flex-1 bg-blue-600 font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700"
-            >
-              <Link href={APP_ROUTES.account}>
-                <RefreshCw className="size-4" aria-hidden />
-                Lihat Status di Akun
-              </Link>
-            </Button>
+            {orderId !== "WA-ORDER" ? (
+              <Button
+                asChild
+                className="flex-1 bg-blue-600 font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700"
+              >
+                <Link href={`/payment/pay/${encodeURIComponent(orderId)}`}>
+                  <RefreshCw className="size-4" aria-hidden />
+                  Lihat Nomor VA / QRIS
+                </Link>
+              </Button>
+            ) : (
+              <Button
+                asChild
+                className="flex-1 bg-blue-600 font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700"
+              >
+                <Link href={APP_ROUTES.account}>
+                  <RefreshCw className="size-4" aria-hidden />
+                  Lihat Status di Akun
+                </Link>
+              </Button>
+            )}
             <Button
               asChild
               variant="outline"

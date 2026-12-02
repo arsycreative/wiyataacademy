@@ -75,7 +75,7 @@ export function OrdersTableClient({ initialOrders }: OrdersTableClientProps) {
     });
   }, [orders, activeTab, search]);
 
-  const handleSyncMidtrans = async (orderId: string) => {
+  const handleSyncManjo = async (orderId: string) => {
     setBusyOrderId(orderId);
     try {
       const res = await fetch(
@@ -83,18 +83,18 @@ export function OrdersTableClient({ initialOrders }: OrdersTableClientProps) {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "sync_midtrans" }),
+          body: JSON.stringify({ action: "sync_manjo" }),
         },
       );
       const data = (await res.json()) as {
         ok?: boolean;
         status?: OrderStatus;
-        midtransStatus?: string;
+        gatewayStatus?: string;
         error?: string;
       };
 
       if (!res.ok || !data.ok || !data.status) {
-        addToast(data.error ?? "Gagal menyinkronkan status Midtrans.", "error");
+        addToast(data.error ?? "Gagal menyinkronkan status Manjo.", "error");
         return;
       }
 
@@ -104,7 +104,7 @@ export function OrdersTableClient({ initialOrders }: OrdersTableClientProps) {
             ? {
                 ...item,
                 status: data.status!,
-                midtrans_status: data.midtransStatus ?? item.midtrans_status,
+                midtrans_status: data.gatewayStatus ?? item.midtrans_status,
                 paid_at:
                   data.status === "paid"
                     ? new Date().toISOString()
@@ -114,7 +114,7 @@ export function OrdersTableClient({ initialOrders }: OrdersTableClientProps) {
         ),
       );
       addToast(
-        `Status ${orderId} diperbarui dari Midtrans (${data.midtransStatus}).`,
+        `Status ${orderId} diperbarui dari Manjo (${data.gatewayStatus ?? data.status}).`,
         "success",
       );
       router.refresh();
@@ -183,7 +183,7 @@ export function OrdersTableClient({ initialOrders }: OrdersTableClientProps) {
         "Nominal (IDR)",
         "Metode Bayar",
         "Status",
-        "ID Transaksi Midtrans",
+        "ID Transaksi Manjo",
         "Tanggal Lunas",
       ],
       filteredOrders.map((o) => [
@@ -330,8 +330,8 @@ export function OrdersTableClient({ initialOrders }: OrdersTableClientProps) {
                               variant="outline"
                               size="sm"
                               disabled={isBusy}
-                              onClick={() => handleSyncMidtrans(order.order_id)}
-                              title="Cek status terbaru dari Midtrans"
+                              onClick={() => handleSyncManjo(order.order_id)}
+                              title="Cek status terbaru dari Manjo"
                               className="h-7 gap-1 border-slate-200 px-2 text-[11px]"
                             >
                               {isBusy ? (
