@@ -140,7 +140,7 @@ export function computeSkdLearningPath(
     badge: "TWK • PG 65",
     title: "Penguasaan TWK (5 Pilar Kebangsaan)",
     description:
-      "Latih penalaran studi kasus pada 5 pilar utama: Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Negara.",
+      "Latih penalaran studi kasus sesuai KepmenPANRB No. 674/2026 pada 5 pilar utama: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.",
     targetSummary: `Target: kuasai ${twk.totalQuestions.toLocaleString("id-ID")} soal di 5 pilar (Passing Grade BKN ≥ 65 / 150)`,
     status:
       twk.totalAnswered >= twk.totalQuestions
@@ -186,7 +186,7 @@ export function computeSkdLearningPath(
     badge: "TIU • PG 80",
     title: "Penguasaan TIU (9 Pola Verbal, Numerik & Figural)",
     description:
-      "Bangun kecepatan dan ketepatan menaklukkan 9 pola TIU sesuai FR BKN: silogisme & penalaran induktif, analitis (urutan/duduk/tabel), hitung cepat, kecukupan data, optimasi biaya, deret angka, dan figural.",
+      "Bangun kecepatan dan ketepatan menaklukkan 9 pola TIU sesuai KepmenPANRB No. 674/2026: penalaran induktif, silogisme, analitis, hitung cepat, perbandingan kuantitatif (2–3 data), deret angka, dan figural (termasuk penalaran matriks 3×3).",
     targetSummary: "Target: kuasai 9 pola bank soal TIU (Passing Grade BKN ≥ 80 / 175)",
     status:
       tiu.totalAnswered >= tiu.totalQuestions

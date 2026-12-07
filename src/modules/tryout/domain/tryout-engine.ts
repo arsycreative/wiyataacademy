@@ -63,10 +63,10 @@ export type {
 };
 
 /**
- * Blueprint berbobot FR SKD CPNS BKN terbaru untuk subtes TIU:
- * memprioritaskan Silogisme & Penalaran Induktif, Analitis (Urutan/Duduk/Tabel),
- * Hitung Cepat (Pecahan & Perkalian/Pembagian Setara), Perbandingan Kuantitatif
- * (Kecukupan Data & Optimasi Biaya), Deret Angka (Suku ke-N & Matriks), dan Figural.
+ * Blueprint berbobot KepmenPANRB Nomor 674 Tahun 2026 untuk subtes TIU:
+ * menghapus Analogi Kata & Ketidaksamaan Gambar; memprioritaskan Penalaran Induktif,
+ * Silogisme, Analitis (Urutan/Duduk/Tabel), Hitung Cepat, Perbandingan Kuantitatif (2–3 Data,
+ * Kecukupan Data & Optimasi), Deret Angka, dan Figural (Analogi, Serial, Penalaran Matriks 3×3).
  * Pola Sinonim/Antonim tetap tersedia di Bank Soal sebagai latihan kosakata (kuota 0 di CAT resmi).
  */
 export const TRYOUT_TIU_BLUEPRINT_QUOTAS: Readonly<
@@ -74,8 +74,8 @@ export const TRYOUT_TIU_BLUEPRINT_QUOTAS: Readonly<
 > = {
   official: {
     "sinonim-antonim-akronim": 0,
-    "analogi-kata": 3,
-    silogisme: 6,
+    "penalaran-induktif": 4,
+    silogisme: 5,
     "hitung-cepat": 5,
     "perbandingan-kuantitatif": 6,
     "penalaran-analitis-melingkar": 5,
@@ -85,7 +85,7 @@ export const TRYOUT_TIU_BLUEPRINT_QUOTAS: Readonly<
   },
   mini: {
     "sinonim-antonim-akronim": 0,
-    "analogi-kata": 1,
+    "penalaran-induktif": 1,
     silogisme: 2,
     "hitung-cepat": 1,
     "perbandingan-kuantitatif": 2,
@@ -163,21 +163,31 @@ function pickSubPatternStratified(
 }
 
 const TIU_FR_PRIORITY_SUBPATTERNS: Partial<Record<TiuPatternId, readonly string[]>> = {
-  silogisme: ["penalaran-induktif"],
+  "penalaran-induktif": [
+    "generalisasi-pola-dan-fakta",
+    "tren-dan-prediksi-probabilistik",
+    "analogi-induktif-dan-prinsip-umum",
+    "evaluasi-kekuatan-argumen-induktif",
+  ],
   "hitung-cepat": ["operasi-pecahan", "perkalian-dan-pembagian-setara"],
-  "perbandingan-kuantitatif": ["kecukupan-data", "optimasi-biaya"],
+  "perbandingan-kuantitatif": [
+    "perbandingan-tiga-kuantitas",
+    "kecukupan-data",
+    "optimasi-biaya",
+  ],
   "penalaran-analitis-melingkar": [
     "urutan-dan-jadwal",
     "duduk-berderet",
     "analitis-tabel-logika",
   ],
   "deret-angka": ["deret-suku-ke-n", "deret-matriks-tabel"],
+  figural: ["penalaran-matriks", "analogi-gambar", "serial-gambar"],
 };
 
 /**
- * Blueprint berbobot FR SKD CPNS BKN terbaru untuk subtes TWK (30 soal resmi / 10 mini):
- * memprioritaskan penalaran studi kasus Nasionalisme, Pilar Negara, Integritas, dan Bela Negara
- * serta penalaran wacana Bahasa Indonesia.
+ * Blueprint berbobot KepmenPANRB Nomor 674 Tahun 2026 untuk subtes TWK (30 soal resmi / 10 mini):
+ * memprioritaskan studi kasus Nasionalisme, Empat Konsensus Kebangsaan, Integritas, Bela Negara,
+ * serta literasi teks & kaidah Bahasa Indonesia.
  */
 export const TRYOUT_TWK_BLUEPRINT_QUOTAS: Readonly<
   Record<TryoutMode, Readonly<Record<TwkPatternId, number>>>
@@ -227,8 +237,12 @@ const TWK_FR_PRIORITY_SUBPATTERNS: Partial<Record<TwkPatternId, readonly string[
   nasionalisme: ["penalaran-kasus-nasionalisme-aktual"],
   integritas: ["penalaran-dilema-integritas-digital"],
   "bela-negara": ["penalaran-bela-negara-kontemporer"],
-  "pilar-negara": ["penalaran-konstitusi-dan-lintas-pilar"],
+  "pilar-negara": [
+    "penerapan-kasus-empat-konsensus",
+    "penalaran-konstitusi-dan-lintas-pilar",
+  ],
   "bahasa-indonesia": [
+    "evaluasi-dan-refleksi-teks",
     "penalaran-wacana-dan-kalimat-sumbang",
     "ide-pokok-paragraf-dan-penalaran-wacana",
   ],
@@ -238,7 +252,7 @@ const TKP_FR_PRIORITY_SUBPATTERNS: Partial<Record<TkpPatternId, readonly string[
   "pelayanan-publik": ["dilema-layanan-krisis-dan-viral"],
   "jejaring-kerja": ["dilema-kolaborasi-hybrid-dan-lintas-generasi"],
   "sosial-budaya": ["dilema-inklusi-dan-sensitivitas-budaya"],
-  tik: ["dilema-etika-ai-dan-data-sensitif"],
+  tik: ["adaptasi-teknologi-efektif-dan-etis", "dilema-etika-ai-dan-data-sensitif"],
   profesionalisme: ["dilema-integritas-kinerja-dan-tekanan-atasan"],
   "anti-radikalisme": ["dilema-moderasi-ruang-digital-dan-komunitas"],
 };

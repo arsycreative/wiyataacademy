@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Latihan Soal TKP — SKD CPNS",
   description:
-    "Latihan dan bedah skor 1–5 bank soal TKP SKD CPNS per aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, dan Anti-Radikalisme.",
+    "Latihan dan bedah skor 1–5 bank soal TKP SKD CPNS sesuai KepmenPANRB No. 674/2026: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi terhadap Perkembangan TIK, Profesionalisme, dan Anti-Radikalisme.",
 };
 
 type TkpPracticePageProps = {

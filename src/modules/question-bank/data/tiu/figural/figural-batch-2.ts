@@ -2,166 +2,6 @@ import type { QuestionDraft } from "@/modules/question-bank/domain/question";
 
 export const figuralBatch2Drafts: readonly QuestionDraft[] = [
   {
-    "id": "tiu-fig-051",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #1) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=90|fill=white|inner=dot|corner=NE] Segitiga, putih, arah 90°, isi titik hitam, titik di kanan-atas",
-      "[FIG:shape=hexagon|rot=0|fill=white|inner=dot|corner=NW] Segienam, putih, arah 0°, isi titik hitam, titik di kiri-atas",
-      "[FIG:shape=square|rot=90|fill=black|inner=dot|corner=NE] Persegi, hitam, arah 90°, isi titik hitam, titik di kanan-atas",
-      "[FIG:shape=pentagon|rot=90|fill=white|inner=dot|corner=SE] Segilima, putih, arah 90°, isi titik hitam, titik di kanan-bawah",
-      "[FIG:shape=hexagon|rot=180|fill=black|inner=dot|corner=SW] Segienam, hitam, arah 180°, isi titik hitam, titik di kiri-bawah"
-    ],
-    "answer": "B",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segienam yang berwarna putih.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-052",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #2) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=180|fill=white|inner=circle|corner=SE] Segitiga, putih, arah 180°, isi lingkaran, titik di kanan-bawah",
-      "[FIG:shape=square|rot=180|fill=black|inner=circle|corner=SE] Persegi, hitam, arah 180°, isi lingkaran, titik di kanan-bawah",
-      "[FIG:shape=pentagon|rot=90|fill=black|inner=circle|corner=NE] Segilima, hitam, arah 90°, isi lingkaran, titik di kanan-atas",
-      "[FIG:shape=pentagon|rot=180|fill=white|inner=circle|corner=SW] Segilima, putih, arah 180°, isi lingkaran, titik di kiri-bawah",
-      "[FIG:shape=hexagon|rot=270|fill=black|inner=circle|corner=NW] Segienam, hitam, arah 270°, isi lingkaran, titik di kiri-atas"
-    ],
-    "answer": "C",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segilima yang berwarna hitam.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-053",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #3) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=270|fill=white|inner=plus|corner=SW] Segitiga, putih, arah 270°, isi tanda tambah, titik di kiri-bawah",
-      "[FIG:shape=square|rot=270|fill=black|inner=plus|corner=SW] Persegi, hitam, arah 270°, isi tanda tambah, titik di kiri-bawah",
-      "[FIG:shape=pentagon|rot=270|fill=white|inner=plus|corner=NW] Segilima, putih, arah 270°, isi tanda tambah, titik di kiri-atas",
-      "[FIG:shape=hexagon|rot=180|fill=white|inner=plus|corner=SE] Segienam, putih, arah 180°, isi tanda tambah, titik di kanan-bawah",
-      "[FIG:shape=hexagon|rot=0|fill=black|inner=plus|corner=NE] Segienam, hitam, arah 0°, isi tanda tambah, titik di kanan-atas"
-    ],
-    "answer": "D",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segienam yang berwarna putih.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-054",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #4) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=0|fill=white|inner=cross|corner=NW] Segitiga, putih, arah 0°, isi tanda silang, titik di kiri-atas",
-      "[FIG:shape=square|rot=0|fill=black|inner=cross|corner=NW] Persegi, hitam, arah 0°, isi tanda silang, titik di kiri-atas",
-      "[FIG:shape=pentagon|rot=0|fill=white|inner=cross|corner=NE] Segilima, putih, arah 0°, isi tanda silang, titik di kanan-atas",
-      "[FIG:shape=hexagon|rot=90|fill=black|inner=cross|corner=SE] Segienam, hitam, arah 90°, isi tanda silang, titik di kanan-bawah",
-      "[FIG:shape=pentagon|rot=270|fill=black|inner=cross|corner=SW] Segilima, hitam, arah 270°, isi tanda silang, titik di kiri-bawah"
-    ],
-    "answer": "E",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segilima yang berwarna hitam.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-055",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #5) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=hexagon|rot=0|fill=white|inner=dot|corner=NW] Segienam, putih, arah 0°, isi titik hitam, titik di kiri-atas",
-      "[FIG:shape=triangle|rot=90|fill=white|inner=dot|corner=NE] Segitiga, putih, arah 90°, isi titik hitam, titik di kanan-atas",
-      "[FIG:shape=square|rot=90|fill=black|inner=dot|corner=NE] Persegi, hitam, arah 90°, isi titik hitam, titik di kanan-atas",
-      "[FIG:shape=pentagon|rot=90|fill=white|inner=dot|corner=SE] Segilima, putih, arah 90°, isi titik hitam, titik di kanan-bawah",
-      "[FIG:shape=hexagon|rot=180|fill=black|inner=dot|corner=SW] Segienam, hitam, arah 180°, isi titik hitam, titik di kiri-bawah"
-    ],
-    "answer": "A",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segienam yang berwarna putih.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-056",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #6) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=180|fill=white|inner=circle|corner=SE] Segitiga, putih, arah 180°, isi lingkaran, titik di kanan-bawah",
-      "[FIG:shape=pentagon|rot=90|fill=black|inner=circle|corner=NE] Segilima, hitam, arah 90°, isi lingkaran, titik di kanan-atas",
-      "[FIG:shape=square|rot=180|fill=black|inner=circle|corner=SE] Persegi, hitam, arah 180°, isi lingkaran, titik di kanan-bawah",
-      "[FIG:shape=pentagon|rot=180|fill=white|inner=circle|corner=SW] Segilima, putih, arah 180°, isi lingkaran, titik di kiri-bawah",
-      "[FIG:shape=hexagon|rot=270|fill=black|inner=circle|corner=NW] Segienam, hitam, arah 270°, isi lingkaran, titik di kiri-atas"
-    ],
-    "answer": "B",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segilima yang berwarna hitam.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-057",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #7) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=270|fill=white|inner=plus|corner=SW] Segitiga, putih, arah 270°, isi tanda tambah, titik di kiri-bawah",
-      "[FIG:shape=square|rot=270|fill=black|inner=plus|corner=SW] Persegi, hitam, arah 270°, isi tanda tambah, titik di kiri-bawah",
-      "[FIG:shape=hexagon|rot=180|fill=white|inner=plus|corner=SE] Segienam, putih, arah 180°, isi tanda tambah, titik di kanan-bawah",
-      "[FIG:shape=pentagon|rot=270|fill=white|inner=plus|corner=NW] Segilima, putih, arah 270°, isi tanda tambah, titik di kiri-atas",
-      "[FIG:shape=hexagon|rot=0|fill=black|inner=plus|corner=NE] Segienam, hitam, arah 0°, isi tanda tambah, titik di kanan-atas"
-    ],
-    "answer": "C",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segienam yang berwarna putih.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-058",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #8) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=0|fill=white|inner=cross|corner=NW] Segitiga, putih, arah 0°, isi tanda silang, titik di kiri-atas",
-      "[FIG:shape=square|rot=0|fill=black|inner=cross|corner=NW] Persegi, hitam, arah 0°, isi tanda silang, titik di kiri-atas",
-      "[FIG:shape=pentagon|rot=0|fill=white|inner=cross|corner=NE] Segilima, putih, arah 0°, isi tanda silang, titik di kanan-atas",
-      "[FIG:shape=pentagon|rot=270|fill=black|inner=cross|corner=SW] Segilima, hitam, arah 270°, isi tanda silang, titik di kiri-bawah",
-      "[FIG:shape=hexagon|rot=90|fill=black|inner=cross|corner=SE] Segienam, hitam, arah 90°, isi tanda silang, titik di kanan-bawah"
-    ],
-    "answer": "D",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segilima yang berwarna hitam.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-059",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #9) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=triangle|rot=90|fill=white|inner=dot|corner=NE] Segitiga, putih, arah 90°, isi titik hitam, titik di kanan-atas",
-      "[FIG:shape=square|rot=90|fill=black|inner=dot|corner=NE] Persegi, hitam, arah 90°, isi titik hitam, titik di kanan-atas",
-      "[FIG:shape=pentagon|rot=90|fill=white|inner=dot|corner=SE] Segilima, putih, arah 90°, isi titik hitam, titik di kanan-bawah",
-      "[FIG:shape=hexagon|rot=180|fill=black|inner=dot|corner=SW] Segienam, hitam, arah 180°, isi titik hitam, titik di kiri-bawah",
-      "[FIG:shape=hexagon|rot=0|fill=white|inner=dot|corner=NW] Segienam, putih, arah 0°, isi titik hitam, titik di kiri-atas"
-    ],
-    "answer": "E",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segienam yang berwarna putih.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
-    "id": "tiu-fig-060",
-    "subPattern": "ketidaksamaan-gambar",
-    "difficulty": "sulit",
-    "prompt": "Manakah satu gambar di antara kelima opsi berikut (Kaidah Paritas Sisi-Warna #10) yang TIDAK mengikuti pola hubungan antara jumlah sisi bangun dan warna isiannya?",
-    "options": [
-      "[FIG:shape=pentagon|rot=90|fill=black|inner=circle|corner=NE] Segilima, hitam, arah 90°, isi lingkaran, titik di kanan-atas",
-      "[FIG:shape=triangle|rot=180|fill=white|inner=circle|corner=SE] Segitiga, putih, arah 180°, isi lingkaran, titik di kanan-bawah",
-      "[FIG:shape=square|rot=180|fill=black|inner=circle|corner=SE] Persegi, hitam, arah 180°, isi lingkaran, titik di kanan-bawah",
-      "[FIG:shape=pentagon|rot=180|fill=white|inner=circle|corner=SW] Segilima, putih, arah 180°, isi lingkaran, titik di kiri-bawah",
-      "[FIG:shape=hexagon|rot=270|fill=black|inner=circle|corner=NW] Segienam, hitam, arah 270°, isi lingkaran, titik di kiri-atas"
-    ],
-    "answer": "A",
-    "explanation": "Kaidah pada empat gambar lainnya adalah: bangun bersisi ganjil (Segitiga = 3 sisi, Segilima = 5 sisi) selalu berwarna putih, sedangkan bangun bersisi genap (Persegi = 4 sisi, Segienam = 6 sisi) selalu berwarna hitam. Gambar yang menyimpang adalah Segilima yang berwarna hitam.",
-    "tip": "Jika bentuk bangun pada kelima opsi berbeda-beda, kelompokkan berdasarkan jumlah sisi ganjil vs genap lalu amati pola warna hitam-putihnya."
-  },
-  {
     "id": "tiu-fig-061",
     "subPattern": "serial-gambar",
     "difficulty": "mudah",
@@ -643,9 +483,9 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
   },
   {
     "id": "tiu-fig-091",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #1), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=square|fill=black|inner=cross|corner=NW|label=B1-K1] [FIG:shape=circle|fill=white|inner=dot|corner=NW|label=B1-K2] [FIG:shape=triangle|fill=striped|inner=plus|corner=NW|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=triangle|fill=white|inner=plus|corner=NW|label=Baris3-1] [FIG:shape=square|fill=striped|inner=cross|corner=NW|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #1). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=square|fill=black|inner=cross|corner=NW|label=B1-K1] [FIG:shape=circle|fill=white|inner=dot|corner=NW|label=B1-K2] [FIG:shape=triangle|fill=striped|inner=plus|corner=NW|label=B1-K3]\n[FIG:shape=circle|fill=striped|inner=dot|corner=NW|label=B2-K1] [FIG:shape=triangle|fill=black|inner=plus|corner=NW|label=B2-K2] [FIG:shape=square|fill=white|inner=cross|corner=NW|label=B2-K3]\n[FIG:shape=triangle|fill=white|inner=plus|corner=NW|label=B3-K1] [FIG:shape=square|fill=striped|inner=cross|corner=NW|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=triangle|fill=black|inner=dot|corner=NW] Segitiga, hitam, isi titik hitam, titik di kiri-atas",
       "[FIG:shape=triangle|fill=striped|inner=plus|corner=NW] Segitiga, arsir, isi tanda tambah, titik di kiri-atas",
@@ -654,14 +494,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=circle|fill=striped|inner=plus|corner=NW] Lingkaran, arsir, isi tanda tambah, titik di kiri-atas"
     ],
     "answer": "D",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna putih dan arsir (kurang warna hitam), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kiri-atas.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna putih dan arsir (kurang warna hitam), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kiri-atas.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-092",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #2), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=circle|fill=black|inner=dot|corner=NE|label=B1-K1] [FIG:shape=triangle|fill=white|inner=plus|corner=NE|label=B1-K2] [FIG:shape=square|fill=striped|inner=cross|corner=NE|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=square|fill=white|inner=cross|corner=NE|label=Baris3-1] [FIG:shape=circle|fill=striped|inner=dot|corner=NE|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #2). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=circle|fill=black|inner=dot|corner=NE|label=B1-K1] [FIG:shape=triangle|fill=white|inner=plus|corner=NE|label=B1-K2] [FIG:shape=square|fill=striped|inner=cross|corner=NE|label=B1-K3]\n[FIG:shape=triangle|fill=striped|inner=plus|corner=NE|label=B2-K1] [FIG:shape=square|fill=black|inner=cross|corner=NE|label=B2-K2] [FIG:shape=circle|fill=white|inner=dot|corner=NE|label=B2-K3]\n[FIG:shape=square|fill=white|inner=cross|corner=NE|label=B3-K1] [FIG:shape=circle|fill=striped|inner=dot|corner=NE|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=triangle|fill=striped|inner=plus|corner=NE] Segitiga, arsir, isi tanda tambah, titik di kanan-atas",
       "[FIG:shape=triangle|fill=striped|inner=cross|corner=NE] Segitiga, arsir, isi tanda silang, titik di kanan-atas",
@@ -670,14 +510,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=triangle|fill=black|inner=plus|corner=NE] Segitiga, hitam, isi tanda tambah, titik di kanan-atas"
     ],
     "answer": "E",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Persegi dan Lingkaran (kurang Segitiga), warna putih dan arsir (kurang warna hitam), serta simbol isi tanda silang dan isi titik hitam (kurang isi tanda tambah) dengan titik sudut tetap di kanan-atas.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Persegi dan Lingkaran (kurang Segitiga), warna putih dan arsir (kurang warna hitam), serta simbol isi tanda silang dan isi titik hitam (kurang isi tanda tambah) dengan titik sudut tetap di kanan-atas.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-093",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #3), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=triangle|fill=black|inner=plus|corner=SE|label=B1-K1] [FIG:shape=square|fill=white|inner=cross|corner=SE|label=B1-K2] [FIG:shape=circle|fill=striped|inner=dot|corner=SE|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=circle|fill=white|inner=dot|corner=SE|label=Baris3-1] [FIG:shape=triangle|fill=striped|inner=plus|corner=SE|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #3). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=triangle|fill=black|inner=plus|corner=SE|label=B1-K1] [FIG:shape=square|fill=white|inner=cross|corner=SE|label=B1-K2] [FIG:shape=circle|fill=striped|inner=dot|corner=SE|label=B1-K3]\n[FIG:shape=square|fill=striped|inner=cross|corner=SE|label=B2-K1] [FIG:shape=circle|fill=black|inner=dot|corner=SE|label=B2-K2] [FIG:shape=triangle|fill=white|inner=plus|corner=SE|label=B2-K3]\n[FIG:shape=circle|fill=white|inner=dot|corner=SE|label=B3-K1] [FIG:shape=triangle|fill=striped|inner=plus|corner=SE|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=square|fill=black|inner=cross|corner=SE] Persegi, hitam, isi tanda silang, titik di kanan-bawah",
       "[FIG:shape=circle|fill=black|inner=dot|corner=SE] Lingkaran, hitam, isi titik hitam, titik di kanan-bawah",
@@ -686,14 +526,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=square|fill=white|inner=plus|corner=SE] Persegi, putih, isi tanda tambah, titik di kanan-bawah"
     ],
     "answer": "A",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Lingkaran dan Segitiga (kurang Persegi), warna putih dan arsir (kurang warna hitam), serta simbol isi titik hitam dan isi tanda tambah (kurang isi tanda silang) dengan titik sudut tetap di kanan-bawah.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Lingkaran dan Segitiga (kurang Persegi), warna putih dan arsir (kurang warna hitam), serta simbol isi titik hitam dan isi tanda tambah (kurang isi tanda silang) dengan titik sudut tetap di kanan-bawah.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-094",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #4), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=square|fill=white|inner=cross|corner=SW|label=B1-K1] [FIG:shape=circle|fill=striped|inner=dot|corner=SW|label=B1-K2] [FIG:shape=triangle|fill=black|inner=plus|corner=SW|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=triangle|fill=striped|inner=plus|corner=SW|label=Baris3-1] [FIG:shape=square|fill=black|inner=cross|corner=SW|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #4). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=square|fill=white|inner=cross|corner=SW|label=B1-K1] [FIG:shape=circle|fill=striped|inner=dot|corner=SW|label=B1-K2] [FIG:shape=triangle|fill=black|inner=plus|corner=SW|label=B1-K3]\n[FIG:shape=circle|fill=black|inner=dot|corner=SW|label=B2-K1] [FIG:shape=triangle|fill=white|inner=plus|corner=SW|label=B2-K2] [FIG:shape=square|fill=striped|inner=cross|corner=SW|label=B2-K3]\n[FIG:shape=triangle|fill=striped|inner=plus|corner=SW|label=B3-K1] [FIG:shape=square|fill=black|inner=cross|corner=SW|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=triangle|fill=white|inner=dot|corner=SW] Segitiga, putih, isi titik hitam, titik di kiri-bawah",
       "[FIG:shape=circle|fill=white|inner=dot|corner=SW] Lingkaran, putih, isi titik hitam, titik di kiri-bawah",
@@ -702,14 +542,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=circle|fill=black|inner=plus|corner=SW] Lingkaran, hitam, isi tanda tambah, titik di kiri-bawah"
     ],
     "answer": "B",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna arsir dan hitam (kurang warna putih), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kiri-bawah.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna arsir dan hitam (kurang warna putih), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kiri-bawah.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-095",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #5), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=circle|fill=white|inner=dot|corner=NW|label=B1-K1] [FIG:shape=triangle|fill=striped|inner=plus|corner=NW|label=B1-K2] [FIG:shape=square|fill=black|inner=cross|corner=NW|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=square|fill=striped|inner=cross|corner=NW|label=Baris3-1] [FIG:shape=circle|fill=black|inner=dot|corner=NW|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #5). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=circle|fill=white|inner=dot|corner=NW|label=B1-K1] [FIG:shape=triangle|fill=striped|inner=plus|corner=NW|label=B1-K2] [FIG:shape=square|fill=black|inner=cross|corner=NW|label=B1-K3]\n[FIG:shape=triangle|fill=black|inner=plus|corner=NW|label=B2-K1] [FIG:shape=square|fill=white|inner=cross|corner=NW|label=B2-K2] [FIG:shape=circle|fill=striped|inner=dot|corner=NW|label=B2-K3]\n[FIG:shape=square|fill=striped|inner=cross|corner=NW|label=B3-K1] [FIG:shape=circle|fill=black|inner=dot|corner=NW|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=triangle|fill=black|inner=plus|corner=NW] Segitiga, hitam, isi tanda tambah, titik di kiri-atas",
       "[FIG:shape=triangle|fill=black|inner=cross|corner=NW] Segitiga, hitam, isi tanda silang, titik di kiri-atas",
@@ -718,14 +558,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=square|fill=white|inner=cross|corner=NW] Persegi, putih, isi tanda silang, titik di kiri-atas"
     ],
     "answer": "C",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Persegi dan Lingkaran (kurang Segitiga), warna arsir dan hitam (kurang warna putih), serta simbol isi tanda silang dan isi titik hitam (kurang isi tanda tambah) dengan titik sudut tetap di kiri-atas.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Persegi dan Lingkaran (kurang Segitiga), warna arsir dan hitam (kurang warna putih), serta simbol isi tanda silang dan isi titik hitam (kurang isi tanda tambah) dengan titik sudut tetap di kiri-atas.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-096",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #6), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=triangle|fill=white|inner=plus|corner=NE|label=B1-K1] [FIG:shape=square|fill=striped|inner=cross|corner=NE|label=B1-K2] [FIG:shape=circle|fill=black|inner=dot|corner=NE|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=circle|fill=striped|inner=dot|corner=NE|label=Baris3-1] [FIG:shape=triangle|fill=black|inner=plus|corner=NE|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #6). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=triangle|fill=white|inner=plus|corner=NE|label=B1-K1] [FIG:shape=square|fill=striped|inner=cross|corner=NE|label=B1-K2] [FIG:shape=circle|fill=black|inner=dot|corner=NE|label=B1-K3]\n[FIG:shape=square|fill=black|inner=cross|corner=NE|label=B2-K1] [FIG:shape=circle|fill=white|inner=dot|corner=NE|label=B2-K2] [FIG:shape=triangle|fill=striped|inner=plus|corner=NE|label=B2-K3]\n[FIG:shape=circle|fill=striped|inner=dot|corner=NE|label=B3-K1] [FIG:shape=triangle|fill=black|inner=plus|corner=NE|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=circle|fill=white|inner=dot|corner=NE] Lingkaran, putih, isi titik hitam, titik di kanan-atas",
       "[FIG:shape=circle|fill=black|inner=cross|corner=NE] Lingkaran, hitam, isi tanda silang, titik di kanan-atas",
@@ -734,14 +574,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=square|fill=striped|inner=plus|corner=NE] Persegi, arsir, isi tanda tambah, titik di kanan-atas"
     ],
     "answer": "D",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Lingkaran dan Segitiga (kurang Persegi), warna arsir dan hitam (kurang warna putih), serta simbol isi titik hitam dan isi tanda tambah (kurang isi tanda silang) dengan titik sudut tetap di kanan-atas.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Lingkaran dan Segitiga (kurang Persegi), warna arsir dan hitam (kurang warna putih), serta simbol isi titik hitam dan isi tanda tambah (kurang isi tanda silang) dengan titik sudut tetap di kanan-atas.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-097",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #7), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=square|fill=striped|inner=cross|corner=SE|label=B1-K1] [FIG:shape=circle|fill=black|inner=dot|corner=SE|label=B1-K2] [FIG:shape=triangle|fill=white|inner=plus|corner=SE|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=triangle|fill=black|inner=plus|corner=SE|label=Baris3-1] [FIG:shape=square|fill=white|inner=cross|corner=SE|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #7). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=square|fill=striped|inner=cross|corner=SE|label=B1-K1] [FIG:shape=circle|fill=black|inner=dot|corner=SE|label=B1-K2] [FIG:shape=triangle|fill=white|inner=plus|corner=SE|label=B1-K3]\n[FIG:shape=circle|fill=white|inner=dot|corner=SE|label=B2-K1] [FIG:shape=triangle|fill=striped|inner=plus|corner=SE|label=B2-K2] [FIG:shape=square|fill=black|inner=cross|corner=SE|label=B2-K3]\n[FIG:shape=triangle|fill=black|inner=plus|corner=SE|label=B3-K1] [FIG:shape=square|fill=white|inner=cross|corner=SE|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=triangle|fill=striped|inner=dot|corner=SE] Segitiga, arsir, isi titik hitam, titik di kanan-bawah",
       "[FIG:shape=triangle|fill=white|inner=plus|corner=SE] Segitiga, putih, isi tanda tambah, titik di kanan-bawah",
@@ -750,14 +590,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=circle|fill=striped|inner=dot|corner=SE] Lingkaran, arsir, isi titik hitam, titik di kanan-bawah"
     ],
     "answer": "E",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna hitam dan putih (kurang warna arsir), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kanan-bawah.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna hitam dan putih (kurang warna arsir), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kanan-bawah.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-098",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #8), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=circle|fill=striped|inner=dot|corner=SW|label=B1-K1] [FIG:shape=triangle|fill=black|inner=plus|corner=SW|label=B1-K2] [FIG:shape=square|fill=white|inner=cross|corner=SW|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=square|fill=black|inner=cross|corner=SW|label=Baris3-1] [FIG:shape=circle|fill=white|inner=dot|corner=SW|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #8). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=circle|fill=striped|inner=dot|corner=SW|label=B1-K1] [FIG:shape=triangle|fill=black|inner=plus|corner=SW|label=B1-K2] [FIG:shape=square|fill=white|inner=cross|corner=SW|label=B1-K3]\n[FIG:shape=triangle|fill=white|inner=plus|corner=SW|label=B2-K1] [FIG:shape=square|fill=striped|inner=cross|corner=SW|label=B2-K2] [FIG:shape=circle|fill=black|inner=dot|corner=SW|label=B2-K3]\n[FIG:shape=square|fill=black|inner=cross|corner=SW|label=B3-K1] [FIG:shape=circle|fill=white|inner=dot|corner=SW|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=triangle|fill=striped|inner=plus|corner=SW] Segitiga, arsir, isi tanda tambah, titik di kiri-bawah",
       "[FIG:shape=triangle|fill=white|inner=plus|corner=SW] Segitiga, putih, isi tanda tambah, titik di kiri-bawah",
@@ -766,14 +606,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=square|fill=striped|inner=cross|corner=SW] Persegi, arsir, isi tanda silang, titik di kiri-bawah"
     ],
     "answer": "A",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Persegi dan Lingkaran (kurang Segitiga), warna hitam dan putih (kurang warna arsir), serta simbol isi tanda silang dan isi titik hitam (kurang isi tanda tambah) dengan titik sudut tetap di kiri-bawah.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Persegi dan Lingkaran (kurang Segitiga), warna hitam dan putih (kurang warna arsir), serta simbol isi tanda silang dan isi titik hitam (kurang isi tanda tambah) dengan titik sudut tetap di kiri-bawah.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-099",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #9), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=triangle|fill=striped|inner=plus|corner=NW|label=B1-K1] [FIG:shape=square|fill=black|inner=cross|corner=NW|label=B1-K2] [FIG:shape=circle|fill=white|inner=dot|corner=NW|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=circle|fill=black|inner=dot|corner=NW|label=Baris3-1] [FIG:shape=triangle|fill=white|inner=plus|corner=NW|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #9). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=triangle|fill=striped|inner=plus|corner=NW|label=B1-K1] [FIG:shape=square|fill=black|inner=cross|corner=NW|label=B1-K2] [FIG:shape=circle|fill=white|inner=dot|corner=NW|label=B1-K3]\n[FIG:shape=square|fill=white|inner=cross|corner=NW|label=B2-K1] [FIG:shape=circle|fill=striped|inner=dot|corner=NW|label=B2-K2] [FIG:shape=triangle|fill=black|inner=plus|corner=NW|label=B2-K3]\n[FIG:shape=circle|fill=black|inner=dot|corner=NW|label=B3-K1] [FIG:shape=triangle|fill=white|inner=plus|corner=NW|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=circle|fill=striped|inner=dot|corner=NW] Lingkaran, arsir, isi titik hitam, titik di kiri-atas",
       "[FIG:shape=square|fill=striped|inner=cross|corner=NW] Persegi, arsir, isi tanda silang, titik di kiri-atas",
@@ -782,14 +622,14 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=square|fill=black|inner=plus|corner=NW] Persegi, hitam, isi tanda tambah, titik di kiri-atas"
     ],
     "answer": "B",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Lingkaran dan Segitiga (kurang Persegi), warna hitam dan putih (kurang warna arsir), serta simbol isi titik hitam dan isi tanda tambah (kurang isi tanda silang) dengan titik sudut tetap di kiri-atas.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Lingkaran dan Segitiga (kurang Persegi), warna hitam dan putih (kurang warna arsir), serta simbol isi titik hitam dan isi tanda tambah (kurang isi tanda silang) dengan titik sudut tetap di kiri-atas.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   },
   {
     "id": "tiu-fig-100",
-    "subPattern": "matriks-dan-komposisi",
+    "subPattern": "penalaran-matriks",
     "difficulty": "mudah",
-    "prompt": "Pada matriks figural 3×3 (Variasi #10), setiap baris wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang).\nContoh Baris 1:\n[FIG:shape=square|fill=black|inner=cross|corner=NE|label=B1-K1] [FIG:shape=circle|fill=white|inner=dot|corner=NE|label=B1-K2] [FIG:shape=triangle|fill=striped|inner=plus|corner=NE|label=B1-K3]\nBaris 3 saat ini:\n[FIG:shape=triangle|fill=white|inner=plus|corner=NE|label=Baris3-1] [FIG:shape=square|fill=striped|inner=cross|corner=NE|label=Baris3-2] [FIG:shape=question|label=?]\nManakah gambar yang tepat untuk melengkapi kotak ketiga pada Baris 3?",
+    "prompt": "Perhatikan matriks figural 3×3 berikut (Pola #10). Amati pola kelengkapan bentuk, arsiran, dan simbol dalam pada setiap baris maupun kolom:\n[FIG:shape=square|fill=black|inner=cross|corner=NE|label=B1-K1] [FIG:shape=circle|fill=white|inner=dot|corner=NE|label=B1-K2] [FIG:shape=triangle|fill=striped|inner=plus|corner=NE|label=B1-K3]\n[FIG:shape=circle|fill=striped|inner=dot|corner=NE|label=B2-K1] [FIG:shape=triangle|fill=black|inner=plus|corner=NE|label=B2-K2] [FIG:shape=square|fill=white|inner=cross|corner=NE|label=B2-K3]\n[FIG:shape=triangle|fill=white|inner=plus|corner=NE|label=B3-K1] [FIG:shape=square|fill=striped|inner=cross|corner=NE|label=B3-K2] [FIG:shape=question|label=B3-K3]\nManakah gambar yang tepat untuk melengkapi kotak tanda tanya (?) pada Baris 3 Kolom 3?",
     "options": [
       "[FIG:shape=triangle|fill=black|inner=dot|corner=NE] Segitiga, hitam, isi titik hitam, titik di kanan-atas",
       "[FIG:shape=triangle|fill=striped|inner=plus|corner=NE] Segitiga, arsir, isi tanda tambah, titik di kanan-atas",
@@ -798,7 +638,7 @@ export const figuralBatch2Drafts: readonly QuestionDraft[] = [
       "[FIG:shape=circle|fill=striped|inner=plus|corner=NE] Lingkaran, arsir, isi tanda tambah, titik di kanan-atas"
     ],
     "answer": "C",
-    "explanation": "Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna putih dan arsir (kurang warna hitam), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kanan-atas.",
-    "tip": "Gunakan prinsip Sudoku/Latin Square pada baris terakhir: cari 1 bentuk, 1 warna arsiran, dan 1 simbol dalam yang belum muncul di baris tersebut."
+    "explanation": "Setiap baris dan setiap kolom pada matriks 3×3 wajib memuat tepat satu Segitiga, satu Persegi, dan satu Lingkaran; masing-masing dengan warna berbeda (putih, arsir, hitam) serta simbol dalam berbeda (titik, tambah, silang). Pada Baris 3 sudah terdapat bentuk Segitiga dan Persegi (kurang Lingkaran), warna putih dan arsir (kurang warna hitam), serta simbol isi tanda tambah dan isi tanda silang (kurang isi titik hitam) dengan titik sudut tetap di kanan-atas.",
+    "tip": "Pada matriks 3×3, cek elemen yang belum muncul baik secara mendatar (Baris 3) maupun menegak (Kolom 3) untuk mengunci jawaban secara ganda."
   }
 ];

@@ -5,6 +5,7 @@ import {
 } from "@/modules/question-bank/domain/question";
 import { tikBatch2Drafts } from "./batches/04-tik-batch-2";
 import { tikBatch3Drafts } from "./batches/04-tik-batch-3";
+import { tikBatch4AdaptasiEtisDrafts } from "./batches/04-tik-batch-4-adaptasi-etis";
 
 const tikDrafts: readonly TkpQuestionDraft[] = [
   {
@@ -931,5 +932,10 @@ const tikDrafts: readonly TkpQuestionDraft[] = [
 
 export const tikQuestions: readonly Question[] = buildTkpPatternQuestions(
   "tik",
-  [...tikDrafts, ...tikBatch2Drafts, ...tikBatch3Drafts],
+  [
+    ...tikDrafts,
+    ...tikBatch2Drafts,
+    ...tikBatch3Drafts,
+    ...tikBatch4AdaptasiEtisDrafts,
+  ],
 );

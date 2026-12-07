@@ -40,7 +40,7 @@ describe("TWK question bank", () => {
       TIU_PATTERN_IDS.flatMap((id) => TIU_QUESTION_BANKS[id]).map((q) => q.id),
     );
 
-    expect(ALL_TWK_QUESTIONS).toHaveLength(500);
+    expect(ALL_TWK_QUESTIONS).toHaveLength(550);
     expect(new Set(twkIds).size).toBe(twkIds.length);
     expect(new Set(twkPrompts).size).toBe(twkPrompts.length);
 
@@ -49,16 +49,17 @@ describe("TWK question bank", () => {
     }
   });
 
-  it("contains 100 questions per TWK pillar (16 per base sub-pattern + 20 FR HOTS) with balanced difficulty & answer keys", () => {
+  it("contains KepmenPANRB 674/2026 question counts per TWK pillar with balanced difficulty & answer keys", () => {
     expect(nasionalismeQuestions).toHaveLength(100);
     expect(integritasQuestions).toHaveLength(100);
     expect(belaNegaraQuestions).toHaveLength(100);
-    expect(pilarNegaraQuestions).toHaveLength(100);
-    expect(bahasaIndonesiaQuestions).toHaveLength(100);
+    expect(pilarNegaraQuestions).toHaveLength(125);
+    expect(bahasaIndonesiaQuestions).toHaveLength(125);
 
     for (const patternId of TWK_PATTERN_IDS) {
       const expectedSubPatterns = TWK_PATTERNS[patternId].subPatterns;
-      expect(expectedSubPatterns).toHaveLength(6);
+      const isExpanded = patternId === "pilar-negara" || patternId === "bahasa-indonesia";
+      expect(expectedSubPatterns).toHaveLength(isExpanded ? 7 : 6);
 
       expectedSubPatterns.forEach((subPattern, index) => {
         const scoped = getTwkQuestionsByPattern(patternId, { subPattern });
@@ -67,10 +68,15 @@ describe("TWK question bank", () => {
           expect(scoped.filter((q) => q.difficulty === "mudah")).toHaveLength(4);
           expect(scoped.filter((q) => q.difficulty === "sedang")).toHaveLength(8);
           expect(scoped.filter((q) => q.difficulty === "sulit")).toHaveLength(4);
-        } else {
+        } else if (index === 5) {
           expect(scoped).toHaveLength(20);
           expect(scoped.filter((q) => q.difficulty === "sedang")).toHaveLength(10);
           expect(scoped.filter((q) => q.difficulty === "sulit")).toHaveLength(10);
+        } else {
+          expect(scoped).toHaveLength(25);
+          expect(scoped.filter((q) => q.difficulty === "mudah")).toHaveLength(4);
+          expect(scoped.filter((q) => q.difficulty === "sedang")).toHaveLength(12);
+          expect(scoped.filter((q) => q.difficulty === "sulit")).toHaveLength(9);
         }
       });
 
@@ -81,8 +87,9 @@ describe("TWK question bank", () => {
       }
 
       const bank = TWK_QUESTION_BANKS[patternId];
+      const expectedPerKey = isExpanded ? 25 : 20;
       for (const key of OPTION_KEYS) {
-        expect(bank.filter((q) => q.answer === key)).toHaveLength(20);
+        expect(bank.filter((q) => q.answer === key)).toHaveLength(expectedPerKey);
       }
     }
   });
@@ -101,8 +108,8 @@ describe("TWK question bank", () => {
       { id: "nasionalisme", order: 1, total: 100 },
       { id: "integritas", order: 2, total: 100 },
       { id: "bela-negara", order: 3, total: 100 },
-      { id: "pilar-negara", order: 4, total: 100 },
-      { id: "bahasa-indonesia", order: 5, total: 100 },
+      { id: "pilar-negara", order: 4, total: 125 },
+      { id: "bahasa-indonesia", order: 5, total: 125 },
     ]);
   });
 });

@@ -66,7 +66,7 @@ function createBaseEvaluation(
       {
         subtest: "TWK",
         patternId: "pilar-negara",
-        patternLabel: "Pilar Negara",
+        patternLabel: "Empat Konsensus Kebangsaan",
         total: 6,
         answered: 6,
         correct: 2,

@@ -6,7 +6,7 @@ import {
   type TiuPatternId,
 } from "@/modules/question-bank/domain/question";
 import { sinonimAntonimAkronimQuestions } from "./01-sinonim-antonim-akronim";
-import { analogiKataQuestions } from "./02-analogi-kata";
+import { penalaranInduktifQuestions } from "./02-penalaran-induktif";
 import { silogismeQuestions } from "./03-silogisme";
 import { hitungCepatQuestions } from "./04-hitung-cepat";
 import { perbandinganKuantitatifQuestions } from "./05-perbandingan-kuantitatif";
@@ -17,7 +17,7 @@ import { figuralQuestions } from "./09-figural";
 
 export {
   sinonimAntonimAkronimQuestions,
-  analogiKataQuestions,
+  penalaranInduktifQuestions,
   silogismeQuestions,
   hitungCepatQuestions,
   perbandinganKuantitatifQuestions,
@@ -29,7 +29,7 @@ export {
 
 export const TIU_QUESTION_BANKS: Record<TiuPatternId, readonly Question[]> = {
   "sinonim-antonim-akronim": sinonimAntonimAkronimQuestions,
-  "analogi-kata": analogiKataQuestions,
+  "penalaran-induktif": penalaranInduktifQuestions,
   silogisme: silogismeQuestions,
   "hitung-cepat": hitungCepatQuestions,
   "perbandingan-kuantitatif": perbandinganKuantitatifQuestions,

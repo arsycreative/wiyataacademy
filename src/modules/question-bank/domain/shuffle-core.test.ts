@@ -42,7 +42,7 @@ describe("shuffle-core", () => {
     }
 
     expect(isNonShuffledPracticePattern("silogisme")).toBe(false);
-    expect(isNonShuffledPracticePattern("analogi-kata")).toBe(false);
+    expect(isNonShuffledPracticePattern("penalaran-induktif")).toBe(false);
     expect(isNonShuffledPracticePattern("penalaran-analitis-melingkar")).toBe(false);
     expect(isNonShuffledPracticePattern("figural")).toBe(false);
     expect(isNonShuffledPracticePattern("sinonim-antonim-akronim")).toBe(false);

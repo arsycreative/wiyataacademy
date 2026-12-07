@@ -7,6 +7,7 @@ import {
   FiguralTile,
   parseFiguralToken,
 } from "./figural-tile";
+import { QuestionPrompt } from "./question-content";
 
 afterEach(() => {
   cleanup();
@@ -124,6 +125,22 @@ describe("figural-tile", () => {
     );
     expect(getByText("?")).toBeTruthy();
     expect(getByText("Target")).toBeTruthy();
+  });
+
+  it("renders 3x3 penalaran-matriks prompts inside a 3-column aligned grid with 8 SVGs and 1 '?' cell", () => {
+    const matrixQuestion = figuralQuestions.find(
+      (q) => q.subPattern === "penalaran-matriks" && q.id === "tiu-fig-171",
+    );
+    expect(matrixQuestion).toBeDefined();
+
+    const { container, getByText } = render(
+      <QuestionPrompt content={matrixQuestion!.prompt} />,
+    );
+    const grid = container.querySelector(".grid") as HTMLElement | null;
+    expect(grid).not.toBeNull();
+    expect(grid?.style.gridTemplateColumns).toContain("repeat(3");
+    expect(container.querySelectorAll("svg")).toHaveLength(8);
+    expect(getByText("?")).toBeTruthy();
   });
 });
 

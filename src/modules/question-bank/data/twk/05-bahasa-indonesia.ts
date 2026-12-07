@@ -5,6 +5,7 @@ import {
 } from "@/modules/question-bank/domain/question";
 import { bahasaIndonesiaBatch2Drafts } from "./batches/05-bahasa-indonesia-batch-2";
 import { bahasaIndonesiaBatch3Drafts } from "./batches/05-bahasa-indonesia-batch-3";
+import { bahasaIndonesiaBatch4LiterasiTeksDrafts } from "./batches/05-bahasa-indonesia-batch-4-literasi-teks";
 
 const bahasaIndonesiaDrafts: readonly QuestionDraft[] = [
   {
@@ -651,5 +652,10 @@ const bahasaIndonesiaDrafts: readonly QuestionDraft[] = [
 
 export const bahasaIndonesiaQuestions: readonly Question[] = buildTwkPatternQuestions(
   "bahasa-indonesia",
-  [...bahasaIndonesiaDrafts, ...bahasaIndonesiaBatch2Drafts, ...bahasaIndonesiaBatch3Drafts],
+  [
+    ...bahasaIndonesiaDrafts,
+    ...bahasaIndonesiaBatch2Drafts,
+    ...bahasaIndonesiaBatch3Drafts,
+    ...bahasaIndonesiaBatch4LiterasiTeksDrafts,
+  ],
 );

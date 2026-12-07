@@ -40,16 +40,16 @@ describe("tiu-progress-sync", () => {
     const local = sanitizePracticeProgress({
       selectedAnswers: {
         "tiu-sin-001": "A",
-        "tiu-ana-001": "C",
+        "tiu-ind-001": "C",
       },
-      flaggedQuestions: { "tiu-ana-001": true },
+      flaggedQuestions: { "tiu-ind-001": true },
       patternSeeds: {
         "sinonim-antonim-akronim": 111,
-        "analogi-kata": 222,
+        "penalaran-induktif": 222,
       },
       questionSeeds: {
         "tiu-sin-001": 111,
-        "tiu-ana-001": 222,
+        "tiu-ind-001": 222,
       },
     });
 
@@ -79,10 +79,10 @@ describe("tiu-progress-sync", () => {
     // Remote-only and local-only answers are both retained with their own option seeds
     expect(merged.selectedAnswers["tiu-sil-001"]).toBe("E");
     expect(merged.questionSeeds["tiu-sil-001"]).toBe(333);
-    expect(merged.selectedAnswers["tiu-ana-001"]).toBe("C");
-    expect(merged.questionSeeds["tiu-ana-001"]).toBe(222);
+    expect(merged.selectedAnswers["tiu-ind-001"]).toBe("C");
+    expect(merged.questionSeeds["tiu-ind-001"]).toBe(222);
     expect(merged.flaggedQuestions).toEqual({
-      "tiu-ana-001": true,
+      "tiu-ind-001": true,
       "tiu-sil-001": true,
     });
     expect(merged.viewMode).toBe("single");

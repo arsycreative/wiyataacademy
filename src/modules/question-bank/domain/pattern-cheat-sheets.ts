@@ -68,9 +68,9 @@ export const PATTERN_CHEAT_SHEETS: Record<PracticePatternId, PatternCheatSheet> 
   "pilar-negara": {
     patternId: "pilar-negara",
     targetSecondsPerQuestion: 50,
-    headline: "Bedakan nilai Pancasila, check & balances UUD 1945 & urusan otonomi NKRI",
+    headline: "Analisis & terapkan Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka)",
     coreConcept:
-      "Pilar Negara menguji penalaran konseptual dan konstitusional atas 4 konsensus dasar: Pancasila (nilai dasar-instrumental-praksis), UUD 1945 hasil amandemen (check and balances lembaga negara), NKRI (6 urusan pemerintahan absolut vs konkuren), dan Bhinneka Tunggal Ika.",
+      "Empat Konsensus Kebangsaan (KepmenPANRB No. 674/2026) menuntut penalaran tingkat memahami, menganalisis, dan menerapkan studi kasus atas Pancasila (nilai dasar-instrumental-praksis), UUD NRI 1945 (checks and balances lembaga negara), NKRI (6 urusan absolut vs konkuren), dan Bhinneka Tunggal Ika.",
     fastTricks: [
       "Hafalkan 6 urusan absolut pemerintah pusat (UU Pemda): Politik luar negeri, Pertahanan, Keamanan, Yustisi, Moneter & fiskal nasional, serta Agama.",
       "Bedakan kewenangan lembaga: MK menguji UU terhadap UUD 1945 & memutus sengketa hasil pemilu; MA menguji peraturan di bawah UU terhadap UU; BPK memeriksa pengelolaan keuangan negara secara independen.",
@@ -85,9 +85,9 @@ export const PATTERN_CHEAT_SHEETS: Record<PracticePatternId, PatternCheatSheet> 
   "bahasa-indonesia": {
     patternId: "bahasa-indonesia",
     targetSecondsPerQuestion: 50,
-    headline: "Cek S-P-O inti kalimat panjang, kalimat sumbang, kaidah EYD V & simpulan wacana",
+    headline: "Kuasai kaidah EYD V serta pahami, gunakan, evaluasi & refleksikan informasi teks",
     coreConcept:
-      "Subtes Bahasa Indonesia dalam TWK modern menekankan penalaran wacana: menemukan kalimat tidak padu (sumbang), membedah inti kalimat majemuk panjang, menarik simpulan tersirat tanpa over-generalization, hubungan antarparagraf, serta EYD V dan tata naskah dinas.",
+      "Subtes Bahasa Indonesia (KepmenPANRB No. 674/2026) menegaskan penguasaan kaidah kebahasaan (EYD V, kalimat efektif, diksi baku KBBI, naskah dinas) sekaligus kemampuan literasi berbahasa untuk memahami, menggunakan, mengevaluasi, dan merefleksikan informasi dari teks.",
     fastTricks: [
       "Kalimat yang diawali preposisi ('Bagi...', 'Dalam...', 'Untuk...', 'Di...') sering kehilangan Subjek sehingga tidak efektif—untuk mencari INTI KALIMAT panjang, buang seluruh keterangan & perluasan ('yang...') lalu sisakan S + P (+ O).",
       "Untuk mencari KALIMAT SUMBANG/TIDAK PADU, tentukan dulu 1 topik utama kalimat pokok, lalu cari 1 kalimat yang melenceng ke topik lain atau memutus alur koherensi.",
@@ -120,38 +120,38 @@ export const PATTERN_CHEAT_SHEETS: Record<PracticePatternId, PatternCheatSheet> 
       "Tertipu kemiripan bunyi kata serapan (misal 'evokasi' vs 'provokasi', 'resesi' vs 'regresi').",
     ],
   },
-  "analogi-kata": {
-    patternId: "analogi-kata",
-    targetSecondsPerQuestion: 30,
-    headline: "Buat kalimat penghubung spesifik antara pasangan kata & jaga arah urutannya",
+  "penalaran-induktif": {
+    patternId: "penalaran-induktif",
+    targetSecondsPerQuestion: 45,
+    headline: "Temukan pola & tren dari beberapa fakta terpisah untuk simpulan paling berpeluang benar",
     coreConcept:
-      "Analogi kata menguji kesamaan pola hubungan logis (fungsi, sebab-akibat, bagian-utuh, profesi-alat/bidang, dan tingkatan intensitas) antara dua pasang kata.",
+      "Penalaran Induktif (materi baru TIU Verbal KepmenPANRB No. 674/2026) mengukur kemampuan membaca pola, tren, atau prinsip umum dari beberapa informasi terpisah untuk menarik generalisasi atau perkiraan probabilistik yang paling kuat—berbeda dari silogisme deduktif yang menuntut kepastian mutlak.",
     fastTricks: [
-      "Susun kalimat penghubung yang paling spesifik dan aktif: misal '[A] adalah alat untuk [B]' atau '[A] merupakan tingkat lebih tinggi dari [B]'.",
-      "Periksa ARAH hubungan! Jika kiri→kanan adalah 'Alat : Pengguna', maka jawabannya harus 'Alat : Pengguna', jangan terbalik menjadi 'Pengguna : Alat'.",
-      "Uji jenis kelas kata pasangan: apakah keduanya kata benda konkret, sifat bergradasi, atau proses-hasil.",
-      "Jika lebih dari satu opsi mirip, pertajam kalimat penghubungnya (misal: bahan baku utama vs bahan pelengkap, atau profesi medis vs umum).",
+      "Pilih simpulan proporsional dengan penanda probabilistik ('cenderung', 'berpeluang besar', 'berpotensi') yang merangkum seluruh fakta tanpa melampaui cakupan data.",
+      "Pada soal tren & prediksi, pastikan arah proyeksi konsisten dengan pola lintas periode dan jangan mengarang angka pasti jika tren bersifat kualitatif.",
+      "Pada analogi induktif, uji apakah kemiripan dua kasus benar-benar relevan dengan target simpulan; waspadai satu perbedaan krusial yang menggugurkan analogi.",
+      "Pada evaluasi argumen, bedakan korelasi vs kausalitas tunggal—periksa adanya variabel perancu (confounding variable), bias sampel survei, atau kelompok kontrol pembanding.",
     ],
     commonTraps: [
-      "Hubungan tematik cocok, tetapi posisi kiri dan kanan pasangan kata terbalik.",
-      "Membuat kalimat penghubung terlalu umum ('berhubungan dengan') sehingga 2–3 opsi terlihat benar semua.",
+      "Terjebak over-generalization dengan memilih opsi berlabel ekstrem ('semua', 'selalu', 'pasti', 'satu-satunya penyebab') padahal bukti bersifat parsial.",
+      "Menganggap dua hal yang meningkat bersamaan (korelasi) otomatis merupakan hubungan sebab-akibat langsung.",
     ],
   },
   silogisme: {
     patternId: "silogisme",
     targetSecondsPerQuestion: 45,
-    headline: "Kunci rumus deduktif (p ⇒ q, kontraposisi) & batas generalisasi induktif berbasis bukti",
+    headline: "Kunci rumus deduktif (p ⇒ q, kontraposisi & kuantor) untuk simpulan pasti sahih",
     coreConcept:
-      "Pola Verbal Penalaran Logis ini menguji silogisme deduktif (modus ponens, tollens, silogisme rantai, himpunan kategoris, ekuivalensi) sekaligus penalaran induktif (menarik simpulan paling logis dari sekumpulan data/fakta tanpa melebih-lebihkan cakupan bukti).",
+      "Silogisme menguji penalaran deduktif yang menuntut kepastian mutlak dari premis tertulis: modus ponens, modus tollens, silogisme hipotesis rantai, silogisme kategoris berkuantor, serta ekuivalensi dan ingkaran logika.",
     fastTricks: [
       "Hafal 3 kaidah inti implikasi (p ⇒ q): Modus Ponens (p terjadi ⇒ q), Modus Tollens (~q ⇒ ~p), dan Kontraposisi (p ⇒ q ≡ ~q ⇒ ~p ≡ ~p ∨ q).",
       "Kaidah kuantor: 'Semua A adalah B' + 'Sebagian C adalah A' hanya menghasilkan simpulan 'Sebagian C adalah B'. Dua premis berkuantor 'Sebagian' tidak menghasilkan simpulan universal.",
-      "Pada Penalaran Induktif: pilih simpulan yang merangkum pola seluruh contoh/data secara proporsional ('cenderung', 'sebagian besar', 'berkorelasi') dan jangan melompat ke klaim mutlak ('pasti', 'semua', 'satu-satunya penyebab').",
+      "Pada silogisme rantai (p ⇒ q, q ⇒ r), coret pernyataan penengah (q) untuk memperoleh p ⇒ r atau kontraposisinya ~r ⇒ ~p.",
       "Ingkaran 'Semua X adalah Y' adalah 'Ada/Sebagian X bukan Y', sedangkan ingkaran 'Jika p maka q' adalah 'p dan tidak q'.",
     ],
     commonTraps: [
-      "Menyimpulkan kebalikan implikasi atau over-generalization pada soal induktif (menganggap korelasi dua data otomatis berarti sebab-akibat tunggal).",
-      "Membawa opini pribadi atau fakta di luar premis/data yang tertulis pada soal.",
+      "Menyimpulkan kebalikan implikasi (q ⇒ p) atau ingkaran sebab (~p ⇒ ~q) yang tidak sah secara deduktif.",
+      "Membawa opini pribadi atau fakta di luar premis yang tertulis pada soal.",
     ],
   },
   "hitung-cepat": {
@@ -175,14 +175,14 @@ export const PATTERN_CHEAT_SHEETS: Record<PracticePatternId, PatternCheatSheet> 
   "perbandingan-kuantitatif": {
     patternId: "perbandingan-kuantitatif",
     targetSecondsPerQuestion: 55,
-    headline: "Kuasai uji terpisah Kecukupan Data (1)/(2), rasio senilai-berbalik & optimasi biaya per unit",
+    headline: "Bandingkan 2–3 data kuantitatif (P, Q, R), uji Kecukupan Data & optimasi biaya",
     coreConcept:
-      "Pola ini mencakup perbandingan senilai & berbalik nilai, proyek/kecepatan, hubungan X vs Y, Kecukupan Data (Data Sufficiency dengan Pernyataan 1 & 2), serta Soal Cerita Optimasi Biaya (minimasi anggaran/tarif dan efisiensi paket).",
+      "Perbandingan Kuantitatif (diperluas pada KepmenPANRB No. 674/2026 menjadi perbandingan dua atau tiga data kuantitatif: P, Q, dan R) mencakup perbandingan senilai & berbalik nilai, proyek/kecepatan, hubungan 2–3 variabel, Kecukupan Data (1)/(2), dan Optimasi Biaya.",
     fastTricks: [
       "Senilai: kali silang. Berbalik nilai (pekerja↑ waktu↓, kecepatan↑ waktu↓): kalikan sejajar (a₁ × t₁ = a₂ × t₂).",
+      "Pada Perbandingan 3 Kuantitas (P, Q, R): ubah seluruh besaran ke satuan/bentuk seragam (desimal atau pecahan berpenyebut sama), urutkan berpasangan, dan cek apakah ada dua besaran yang sama persis atau bergantung tanda variabel.",
       "Pada Kecukupan Data: uji (1) SAJA dulu, lalu LUPAKAN (1) saat menguji (2) SAJA. Baru gabungkan (1)+(2) jika keduanya gagal secara mandiri. Waspadai persamaan kuadrat (2 akar) atau persamaan dependen!",
       "Pada Soal Cerita Optimasi Biaya: bandingkan biaya efektif per satuan/kursi/kg terlebih dahulu, lalu uji kombinasi bilangan bulat di sekitar titik optimal agar tidak ada kelebihan kapasitas yang mubazir.",
-      "Pada hubungan X vs Y: uji nilai positif, nol, pecahan (0 < x < 1), dan negatif sebelum memutuskan hubungan pasti.",
     ],
     commonTraps: [
       "Terbawa informasi Pernyataan (1) saat menguji Pernyataan (2) pada soal Kecukupan Data sehingga keliru menjawab C padahal B atau D sudah cukup.",
@@ -243,14 +243,14 @@ export const PATTERN_CHEAT_SHEETS: Record<PracticePatternId, PatternCheatSheet> 
   figural: {
     patternId: "figural",
     targetSecondsPerQuestion: 40,
-    headline: "Lacak 1 elemen jangkar saja (jumlah sisi, titik pojok, atau sudut rotasi) untuk eliminasi",
+    headline: "Baca pola Matriks 3×3 (baris & kolom), Analogi Gambar, Serial & Rotasi lewat 1 elemen jangkar",
     coreConcept:
-      "Figural menguji penalaran visual-spasial tanpa kata: analogi transformasi gambar, ketidaksamaan (odd-one-out), deret serial berurutan, matriks 3×3 baris/kolom, dan rotasi-pencerminan.",
+      "Figural sesuai KepmenPANRB No. 674/2026 menguji penalaran visual-spasial tanpa kata: Analogi Gambar, Deret Serial, Penalaran Matriks 3×3 (membaca pola per baris, per kolom, atau gabungan keduanya), serta Rotasi-Pencerminan.",
     fastTricks: [
       "Jangan amati seluruh isi kotak sekaligus. Pilih SATU elemen paling mencolok (misal titik pojok atau arah panah), ikuti perubahannya, lalu coret opsi yang salah.",
+      "Pada Penalaran Matriks 3×3: uji pola mendatar per baris terlebih dahulu; jika tidak seragam, langsung alihkan sudut pandang menegak per kolom, atau pisahkan atribut baris (mis. bentuk) vs atribut kolom (mis. warna/jumlah titik).",
+      "Pada Matriks Latin Square 3×3: pastikan setiap baris dan setiap kolom memuat kelengkapan tiga bentuk, tiga jenis arsiran, dan tiga simbol dalam tanpa pengulangan.",
       "Bedakan rotasi (berputar utuh mempertahankan posisi relatif kanan-kiri objek) dengan pencerminan (membalik orientasi kiri↔kanan atau atas↔bawah).",
-      "Pada Matriks 3×3, cek hukum kelengkapan tiap baris/kolom: setiap bentuk luar, pola isian/arsiran, dan simbol dalam muncul tepat 1 kali per baris.",
-      "Pada Ketidaksamaan Gambar, hitung hubungan matematis sederhana (misal jumlah sisi poligon vs jumlah titik di dalam, atau posisi sudut terhadap arah rotasi).",
     ],
     commonTraps: [
       "Bingung membedakan hasil rotasi 180° dengan pencerminan horizontal/vertikal.",
@@ -315,9 +315,9 @@ export const PATTERN_CHEAT_SHEETS: Record<PracticePatternId, PatternCheatSheet> 
   tik: {
     patternId: "tik",
     targetSecondsPerQuestion: 35,
-    headline: "Skor 5 = adaptif sistem/AI terverifikasi, lindungi data pribadi (UU PDP) & edukasi tim",
+    headline: "Skor 5 = adaptif terhadap teknologi baru secara efektif & etis, lindungi data (UU PDP) & inklusif",
     coreConcept:
-      "Aspek TIK menilai kesiapan ASN bertransformasi digital (SPBE), memanfaatkan otomasi & AI generatif secara etis tanpa membocorkan data rahasia (UU PDP), menangkal phishing/deepfake, serta membina literasi digital rekan kerja.",
+      "Aspek Adaptasi terhadap Perkembangan TIK (KepmenPANRB No. 674/2026) menilai kemampuan ASN beradaptasi terhadap inovasi digital (SPBE, GovTech, otomasi, dan AI generatif) secara efektif, terverifikasi, inklusif, dan etis sesuai UU PDP serta keamanan siber.",
     fastTricks: [
       "Saat memanfaatkan AI generatif untuk draf kerja: JANGAN pernah mengunggah NIK, data pribadi warga, atau dokumen rahasia negara ke layanan publik—anonimkan dulu atau gunakan sistem internal terverifikasi, lalu cek ulang akurasi hasilnya.",
       "Terkait keamanan informasi (phishing, voice-cloning deepfake mengatasnamakan pimpinan, permintaan OTP): JANGAN klik atau ikuti instruksi—verifikasi lewat kanal resmi terpisah dan laporkan ke tim TI.",

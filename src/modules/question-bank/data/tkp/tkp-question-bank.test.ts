@@ -45,7 +45,7 @@ describe("TKP question bank", () => {
       ...ALL_TWK_QUESTIONS.map((q) => q.id),
     ]);
 
-    expect(ALL_TKP_QUESTIONS).toHaveLength(570);
+    expect(ALL_TKP_QUESTIONS).toHaveLength(600);
     expect(new Set(tkpIds).size).toBe(tkpIds.length);
     expect(new Set(tkpPrompts).size).toBe(tkpPrompts.length);
 
@@ -54,17 +54,18 @@ describe("TKP question bank", () => {
     }
   });
 
-  it("contains 95 questions per TKP aspect (16 per base sub-aspect + 15 FR HOTS dilemma) with balanced difficulty & 5-point positions", () => {
+  it("contains KepmenPANRB 674/2026 question counts per TKP aspect with balanced difficulty & 5-point positions", () => {
     expect(pelayananPublikQuestions).toHaveLength(95);
     expect(jejaringKerjaQuestions).toHaveLength(95);
     expect(sosialBudayaQuestions).toHaveLength(95);
-    expect(tikQuestions).toHaveLength(95);
+    expect(tikQuestions).toHaveLength(125);
     expect(profesionalismeQuestions).toHaveLength(95);
     expect(antiRadikalismeQuestions).toHaveLength(95);
 
     for (const patternId of TKP_PATTERN_IDS) {
       const expectedSubPatterns = TKP_PATTERNS[patternId].subPatterns;
-      expect(expectedSubPatterns).toHaveLength(6);
+      const isTik = patternId === "tik";
+      expect(expectedSubPatterns).toHaveLength(isTik ? 7 : 6);
 
       expectedSubPatterns.forEach((subPattern, index) => {
         const scoped = getTkpQuestionsByPattern(patternId, { subPattern });
@@ -73,10 +74,15 @@ describe("TKP question bank", () => {
           expect(scoped.filter((q) => q.difficulty === "mudah")).toHaveLength(4);
           expect(scoped.filter((q) => q.difficulty === "sedang")).toHaveLength(8);
           expect(scoped.filter((q) => q.difficulty === "sulit")).toHaveLength(4);
-        } else {
+        } else if (index === 5) {
           expect(scoped).toHaveLength(15);
           expect(scoped.filter((q) => q.difficulty === "sedang")).toHaveLength(8);
           expect(scoped.filter((q) => q.difficulty === "sulit")).toHaveLength(7);
+        } else {
+          expect(scoped).toHaveLength(30);
+          expect(scoped.filter((q) => q.difficulty === "mudah")).toHaveLength(5);
+          expect(scoped.filter((q) => q.difficulty === "sedang")).toHaveLength(15);
+          expect(scoped.filter((q) => q.difficulty === "sulit")).toHaveLength(10);
         }
       });
 
@@ -85,8 +91,9 @@ describe("TKP question bank", () => {
       }
 
       const bank = TKP_QUESTION_BANKS[patternId];
+      const expectedPerKey = isTik ? 25 : 19;
       for (const key of OPTION_KEYS) {
-        expect(bank.filter((q) => q.answer === key)).toHaveLength(19);
+        expect(bank.filter((q) => q.answer === key)).toHaveLength(expectedPerKey);
       }
     }
   });
@@ -105,7 +112,7 @@ describe("TKP question bank", () => {
       { id: "pelayanan-publik", order: 1, total: 95 },
       { id: "jejaring-kerja", order: 2, total: 95 },
       { id: "sosial-budaya", order: 3, total: 95 },
-      { id: "tik", order: 4, total: 95 },
+      { id: "tik", order: 4, total: 125 },
       { id: "profesionalisme", order: 5, total: 95 },
       { id: "anti-radikalisme", order: 6, total: 95 },
     ]);

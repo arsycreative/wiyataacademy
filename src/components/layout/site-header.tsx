@@ -18,19 +18,19 @@ const BANK_SOAL_ITEMS = [
     href: APP_ROUTES.twkPractice,
     code: "TWK",
     label: "Tes Wawasan Kebangsaan",
-    meta: "5 pilar • 500 soal",
+    meta: "5 pilar • 550 soal",
   },
   {
     href: APP_ROUTES.tiuPractice,
     code: "TIU",
     label: "Tes Intelegensia Umum",
-    meta: "9 pola • 1.850 soal",
+    meta: "9 pola • 1.770 soal",
   },
   {
     href: APP_ROUTES.tkpPractice,
     code: "TKP",
     label: "Tes Karakteristik Pribadi",
-    meta: "6 aspek • 570 soal",
+    meta: "6 aspek • 600 soal",
   },
 ] as const;
 

@@ -75,22 +75,22 @@ export const skdIntensifSyllabus: readonly CourseSyllabusSection[] = [
   {
     title: "Tahap 2: TWK — 5 Pilar Kebangsaan",
     description:
-      "Latih soal studi kasus implementasi Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Indonesia (termasuk penalaran wacana & multi-pernyataan).",
-    lessons: "5 pilar • 500 soal",
+      "Latih soal studi kasus implementasi Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia (kaidah kebahasaan, evaluasi & refleksi teks).",
+    lessons: "5 pilar • 550 soal",
     href: "/latihan/twk",
   },
   {
     title: "Tahap 3: TIU — 9 Pola Verbal, Numerik & Figural",
     description:
-      "Kuasai silogisme & penalaran induktif, analitis (urutan, tempat duduk, tabel), pecahan & perkalian/pembagian setara, kecukupan data, optimasi biaya, deret suku ke-N/matriks, dan figural.",
-    lessons: "9 pola • 1.850 soal",
+      "Kuasai penalaran induktif, silogisme, analitis (urutan, tempat duduk, tabel), hitung cepat, perbandingan kuantitatif (2–3 data), deret angka, dan figural (termasuk penalaran matriks 3×3).",
+    lessons: "9 pola • 1.770 soal",
     href: "/latihan/tiu",
   },
   {
     title: "Tahap 4: TKP — 6 Aspek Strategi Skor 5",
     description:
-      "Bedah Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK & AI, Profesionalisme, dan Anti-Radikalisme termasuk dilema tipis Skor 5 vs 4.",
-    lessons: "6 aspek • 570 soal",
+      "Bedah Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi terhadap Perkembangan TIK, Profesionalisme, dan Anti-Radikalisme termasuk dilema tipis Skor 5 vs 4.",
+    lessons: "6 aspek • 600 soal",
     href: "/latihan/tkp",
   },
   {
@@ -158,21 +158,21 @@ export const pppkSyllabus: readonly CourseSyllabusSection[] = [
 
 export const tiuKilatSyllabus: readonly CourseSyllabusSection[] = [
   {
-    title: "Verbal & Silogisme Logis",
+    title: "Verbal & Penalaran Logis",
     description:
-      "Teknik cepat analogi kata, kuantor, penarikan kesimpulan ekuivalensi, dan penalaran analitis urutan/posisi.",
+      "Teknik cepat penalaran induktif, silogisme deduktif, kuantor, ekuivalensi, dan penalaran analitis urutan/posisi.",
     lessons: "6 materi",
   },
   {
-    title: "Numerik Berhitung & Deret Angka",
+    title: "Numerik Berhitung, Perbandingan 2–3 Data & Deret",
     description:
-      "Trik pecahan, persentase, perbandingan senilai/berbalik nilai, serta pola deret bertingkat.",
+      "Trik pecahan, persentase, perbandingan 2–3 data kuantitatif, kecukupan data, serta pola deret bertingkat.",
     lessons: "8 materi",
   },
   {
-    title: "Figural & Spasial Tanpa Bingung",
+    title: "Figural & Penalaran Matriks 3×3",
     description:
-      "Membaca pola rotasi, pencerminan, ketidaksamaan gambar, dan jaring-jaring dalam hitungan detik.",
+      "Membaca pola analogi gambar, serial, rotasi-pencerminan, dan penalaran matriks 3×3 (baris & kolom) dalam hitungan detik.",
     lessons: "8 materi + 3 drill",
   },
 ];
@@ -236,7 +236,7 @@ const detailBySlug: Record<string, CourseDetail> = {
     bannerTheme: "blue",
     bannerUrl: "/images/courses/asn-cpns-banner.svg",
     outcomes: [
-      "Menguasai 5 pilar TWK (500 soal), 9 pola TIU (1.850 soal), dan 6 aspek TKP (570 soal) sesuai kisi-kisi FR BKN terbaru.",
+      "Menguasai 5 pilar TWK (550 soal), 9 pola TIU (1.770 soal), dan 6 aspek TKP (600 soal) sesuai kisi-kisi KepmenPANRB No. 674 Tahun 2026.",
       "Mempelajari Cheat Sheet konsep inti, rumus cepat, dan jebakan umum di setiap modul sebelum berlatih soal HOTS.",
       "Memantau progres pengerjaan dan akurasi tiap modul secara langsung pada roadmap belajar interaktif.",
       "Mengelola ritme 100 menit untuk 110 soal pada simulasi CAT resmi lengkap dengan evaluasi ambang batas BKN.",
@@ -251,7 +251,7 @@ const detailBySlug: Record<string, CourseDetail> = {
       {
         question: "Apakah materi dan bank soal sudah sesuai kisi-kisi CPNS terbaru?",
         answer:
-          "Ya, seluruh 2.920 soal TWK, TIU, dan TKP beserta ambang batas CAT (TWK 65, TIU 80, TKP 166) mengacu pada standar seleksi SKD CPNS FR BKN terbaru.",
+          "Ya, seluruh 2.920 soal TWK, TIU, dan TKP beserta ambang batas CAT (TWK 65, TIU 80, TKP 166) mengacu pada kisi-kisi KepmenPANRB Nomor 674 Tahun 2026.",
       },
       {
         question: "Apakah harus menyelesaikan tahap secara berurutan?",

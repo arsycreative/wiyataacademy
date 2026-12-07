@@ -18,17 +18,69 @@ export function QuestionPrompt({
   const tableLines = lines.filter((line) => line.trim().startsWith("|"));
 
   if (hasFigural) {
+    // Detect consecutive pure [FIG:...] rows of equal length (e.g., 3x3 Figural Matrix)
+    // and render them as a crisp aligned CSS Grid so rows and columns line up vertically.
+    type FigBlock =
+      | { kind: "text"; text: string }
+      | { kind: "row"; line: string }
+      | { kind: "matrix"; rows: string[][] };
+
+    const isPureFigRow = (line: string): string[] | null => {
+      if (!line.includes("[FIG:") || line.includes("->") || line.includes("::")) {
+        return null;
+      }
+      const trimmed = line.trim();
+      const tokens = trimmed.match(/\[FIG:[^\]]+\]/g);
+      if (!tokens || tokens.length < 2) return null;
+      const stripped = trimmed.replace(/\[FIG:[^\]]+\]/g, "").trim();
+      return stripped.length === 0 ? tokens : null;
+    };
+
+    const blocks: FigBlock[] = [];
+    let i = 0;
+    while (i < lines.length) {
+      const firstRow = isPureFigRow(lines[i]);
+      if (firstRow) {
+        const matrixRows: string[][] = [firstRow];
+        let j = i + 1;
+        while (j < lines.length) {
+          const nextRow = isPureFigRow(lines[j]);
+          if (nextRow && nextRow.length === firstRow.length) {
+            matrixRows.push(nextRow);
+            j += 1;
+          } else {
+            break;
+          }
+        }
+        if (matrixRows.length >= 2) {
+          blocks.push({ kind: "matrix", rows: matrixRows });
+          i = j;
+          continue;
+        }
+      }
+      if (lines[i].includes("[FIG:")) {
+        blocks.push({ kind: "row", line: lines[i] });
+      } else {
+        blocks.push({ kind: "text", text: lines[i] });
+      }
+      i += 1;
+    }
+
     return (
       <div className={cn("mt-4 space-y-3 text-slate-950", className)}>
-        {lines.map((line, idx) =>
-          line.includes("[FIG:") ? (
-            <FiguralSequenceRow key={idx} line={line} />
-          ) : (
+        {blocks.map((block, idx) => {
+          if (block.kind === "matrix") {
+            return <FiguralMatrixGrid key={idx} rows={block.rows} />;
+          }
+          if (block.kind === "row") {
+            return <FiguralSequenceRow key={idx} line={block.line} />;
+          }
+          return (
             <p key={idx} className="whitespace-pre-line text-base font-medium leading-7">
-              {line}
+              {block.text}
             </p>
-          ),
-        )}
+          );
+        })}
       </div>
     );
   }
@@ -197,6 +249,33 @@ export function FiguralSequenceRow({ line }: { line: string }) {
           </span>
         );
       })}
+    </div>
+  );
+}
+
+export function FiguralMatrixGrid({ rows }: { rows: readonly (readonly string[])[] }) {
+  const cols = rows[0]?.length ?? 3;
+  return (
+    <div className="inline-block rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 sm:p-4">
+      <div
+        className="grid gap-2.5 sm:gap-3"
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, auto))` }}
+      >
+        {rows.flatMap((row, rIdx) =>
+          row.map((token, cIdx) => {
+            const match = token.match(/^\[FIG:([^\]]+)\]$/);
+            if (!match) return null;
+            return (
+              <div
+                key={`${rIdx}-${cIdx}`}
+                className="flex items-center justify-center rounded-xl bg-white/70 p-1.5 ring-1 ring-slate-200/80"
+              >
+                <FiguralTile spec={parseFiguralToken(match[1])} size={76} />
+              </div>
+            );
+          }),
+        )}
+      </div>
     </div>
   );
 }

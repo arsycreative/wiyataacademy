@@ -209,7 +209,7 @@ export function isTkpPattern(value: unknown): value is TkpPatternId {
 const QUESTION_ID_PREFIX_TO_PATTERN: Readonly<Record<string, PracticePatternId>> = {
   "tiu-saa": "sinonim-antonim-akronim",
   "tiu-sin": "sinonim-antonim-akronim",
-  "tiu-ana": "analogi-kata",
+  "tiu-ind": "penalaran-induktif",
   "tiu-sil": "silogisme",
   "tiu-hit": "hitung-cepat",
   "tiu-pk": "perbandingan-kuantitatif",

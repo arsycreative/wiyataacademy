@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Latihan Soal TWK — SKD CPNS",
   description:
-    "Latihan dan pembahasan bank soal TWK SKD CPNS terpisah per pilar: Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Indonesia.",
+    "Latihan dan pembahasan bank soal TWK SKD CPNS sesuai KepmenPANRB No. 674/2026: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.",
 };
 
 type TwkPracticePageProps = {
@@ -67,7 +67,7 @@ export default async function TwkPracticePage({
     <SubtestPracticeIntro
       activeSubtest="TWK"
       title="Latihan Soal TWK — SKD CPNS"
-      description="Latih penalaran HOTS dan penguasaan materi 5 pilar Tes Wawasan Kebangsaan: Nasionalisme, Integritas, Bela Negara, Pilar Negara, serta Bahasa Indonesia sesuai kisi-kisi terbaru."
+      description="Latih penalaran HOTS dan penguasaan materi 5 pilar Tes Wawasan Kebangsaan sesuai KepmenPANRB No. 674/2026: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, serta Bahasa Indonesia."
       tiuTotal={tiuTotal}
       twkTotal={twkTotal}
       tkpTotal={tkpTotal}

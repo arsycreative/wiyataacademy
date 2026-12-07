@@ -15,7 +15,7 @@ export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
  */
 export const TIU_PATTERN_IDS = [
   "sinonim-antonim-akronim",
-  "analogi-kata",
+  "penalaran-induktif",
   "silogisme",
   "hitung-cepat",
   "perbandingan-kuantitatif",
@@ -40,23 +40,27 @@ export const TIU_PATTERNS: Record<TiuPatternId, TiuPatternMeta> = {
     label: "Sinonim, Antonim, dan Akronim",
     subPatterns: ["sinonim", "antonim", "akronim"],
   },
-  "analogi-kata": {
-    id: "analogi-kata",
+  "penalaran-induktif": {
+    id: "penalaran-induktif",
     order: 2,
-    label: "Analogi Kata",
-    subPatterns: ["fungsi", "sebab-akibat", "bagian-utuh", "profesi-bidang", "urutan-intensitas"],
+    label: "Penalaran Induktif",
+    subPatterns: [
+      "generalisasi-pola-dan-fakta",
+      "tren-dan-prediksi-probabilistik",
+      "analogi-induktif-dan-prinsip-umum",
+      "evaluasi-kekuatan-argumen-induktif",
+    ],
   },
   silogisme: {
     id: "silogisme",
     order: 3,
-    label: "Silogisme & Penalaran Induktif",
+    label: "Silogisme",
     subPatterns: [
       "modus-ponens",
       "modus-tollens",
       "silogisme-hipotesis",
       "silogisme-kategoris",
       "ekuivalensi-dan-ingkaran",
-      "penalaran-induktif",
     ],
   },
   "hitung-cepat": {
@@ -75,13 +79,14 @@ export const TIU_PATTERNS: Record<TiuPatternId, TiuPatternMeta> = {
   "perbandingan-kuantitatif": {
     id: "perbandingan-kuantitatif",
     order: 5,
-    label: "Perbandingan, Kecukupan Data & Optimasi",
+    label: "Perbandingan Kuantitatif (2–3 Data) & Optimasi",
     subPatterns: [
       "perbandingan-senilai",
       "perbandingan-berbalik-nilai",
       "proyek-dan-pekerjaan-gabungan",
       "kecepatan-jarak-dan-waktu",
       "hubungan-variabel-x-dan-y",
+      "perbandingan-tiga-kuantitas",
       "kecukupan-data",
       "optimasi-biaya",
     ],
@@ -133,9 +138,8 @@ export const TIU_PATTERNS: Record<TiuPatternId, TiuPatternMeta> = {
     label: "Figural",
     subPatterns: [
       "analogi-gambar",
-      "ketidaksamaan-gambar",
       "serial-gambar",
-      "matriks-dan-komposisi",
+      "penalaran-matriks",
       "rotasi-dan-pencerminan",
     ],
   },
@@ -211,9 +215,9 @@ export const TWK_PATTERNS: Record<TwkPatternId, TwkPatternMeta> = {
   "pilar-negara": {
     id: "pilar-negara",
     order: 4,
-    label: "Pilar Negara",
+    label: "Empat Konsensus Kebangsaan",
     description:
-      "Nilai dan pengamalan Pancasila, UUD 1945 dan check & balances lembaga negara, NKRI dan otonomi daerah, Bhinneka Tunggal Ika, serta penalaran lintas pilar.",
+      "Pemahaman, analisis, dan penerapan studi kasus Empat Konsensus Kebangsaan: Pancasila, UUD NRI 1945 (checks & balances lembaga negara), NKRI & otonomi daerah, serta Bhinneka Tunggal Ika.",
     subPatterns: [
       "pancasila-nilai-dan-pengamalan",
       "uud-1945-hak-kewajiban-dan-lembaga-negara",
@@ -221,6 +225,7 @@ export const TWK_PATTERNS: Record<TwkPatternId, TwkPatternMeta> = {
       "bhinneka-tunggal-ika-dan-kerukunan",
       "perumusan-pancasila-dan-dasar-negara",
       "penalaran-konstitusi-dan-lintas-pilar",
+      "penerapan-kasus-empat-konsensus",
     ],
   },
   "bahasa-indonesia": {
@@ -228,7 +233,7 @@ export const TWK_PATTERNS: Record<TwkPatternId, TwkPatternMeta> = {
     order: 5,
     label: "Bahasa Indonesia",
     description:
-      "Kaidah EYD Edisi V, kalimat efektif, ide pokok dan penalaran wacana, kalimat sumbang & inti kalimat panjang, diksi baku KBBI, serta tata naskah dinas.",
+      "Penguasaan kaidah kebahasaan (EYD V, kalimat efektif, diksi baku KBBI, naskah dinas) serta kemampuan memahami, menggunakan, mengevaluasi, dan merefleksikan informasi dari teks.",
     subPatterns: [
       "ejaan-dan-tanda-baca",
       "kalimat-efektif-dan-struktur-kalimat",
@@ -236,6 +241,7 @@ export const TWK_PATTERNS: Record<TwkPatternId, TwkPatternMeta> = {
       "diksi-kata-baku-dan-imbuhan",
       "naskah-dinas-dan-bahasa-negara",
       "penalaran-wacana-dan-kalimat-sumbang",
+      "evaluasi-dan-refleksi-teks",
     ],
   },
 };
@@ -308,9 +314,9 @@ export const TKP_PATTERNS: Record<TkpPatternId, TkpPatternMeta> = {
   tik: {
     id: "tik",
     order: 4,
-    label: "Teknologi Informasi & Komunikasi",
+    label: "Adaptasi terhadap Perkembangan TIK",
     description:
-      "Adaptasi sistem digital dan AI terverifikasi, etika AI generatif & UU PDP, keamanan data antiphishing/deepfake, efisiensi kerja TIK, serta etika daring.",
+      "Kemampuan beradaptasi terhadap perkembangan teknologi digital, SPBE, dan AI secara efektif dan etis, pelindungan data pribadi (UU PDP), keamanan siber, serta literasi digital inklusif.",
     subPatterns: [
       "adaptasi-sistem-digital-dan-otomatisasi-ai",
       "keamanan-informasi-privasi-dan-anti-phishing",
@@ -318,6 +324,7 @@ export const TKP_PATTERNS: Record<TkpPatternId, TkpPatternMeta> = {
       "literasi-digital-dan-verifikasi-informasi",
       "etika-komunikasi-daring-dan-pelayanan-elektronik",
       "dilema-etika-ai-dan-data-sensitif",
+      "adaptasi-teknologi-efektif-dan-etis",
     ],
   },
   profesionalisme: {
@@ -622,8 +629,20 @@ function getDefaultHint(pattern: TiuPatternId, subPattern: string): string {
     }
   }
 
-  if (pattern === "analogi-kata") {
-    return "Buat jembatan kalimat dari pasangan kata soal lalu uji dengan arah dan jenis kata yang sama pada opsi.";
+  if (pattern === "penalaran-induktif") {
+    if (subPattern === "generalisasi-pola-dan-fakta") {
+      return "Temukan pola bersama dari seluruh fakta terpisah, lalu pilih generalisasi proporsional ('cenderung', 'berpotensi') tanpa klaim mutlak yang melampaui bukti.";
+    }
+    if (subPattern === "tren-dan-prediksi-probabilistik") {
+      return "Lacak arah tren data lintas periode dan pilih perkiraan yang paling berpeluang benar, bukan angka pasti di luar pola data.";
+    }
+    if (subPattern === "analogi-induktif-dan-prinsip-umum") {
+      return "Uji apakah kesamaan sifat antar kasus benar-benar relevan dengan hasil yang disimpulkan dan waspadai perbedaan krusial yang melemahkan analogi.";
+    }
+    if (subPattern === "evaluasi-kekuatan-argumen-induktif") {
+      return "Bedakan korelasi dari kausalitas tunggal; periksa variabel perancu, bias sampel, atau kelompok pembanding yang menguatkan/melemahkan simpulan.";
+    }
+    return "Tarik generalisasi atau perkiraan paling berpeluang benar mengikuti batas bukti pada teks; hindari klaim ekstrem ('selalu', 'semua', 'pasti').";
   }
 
   if (pattern === "silogisme") {
@@ -641,9 +660,6 @@ function getDefaultHint(pattern: TiuPatternId, subPattern: string): string {
     }
     if (subPattern === "ekuivalensi-dan-ingkaran") {
       return "Uji ekuivalensi p -> q dengan ~q -> ~p atau ~p atau q, serta cek aturan ingkaran kuantor dan implikasi.";
-    }
-    if (subPattern === "penalaran-induktif") {
-      return "Tarik generalisasi yang tepat mengikuti batas data dan fakta pada teks; hindari opsi ekstrem ('selalu', 'semua', 'pasti') yang melampaui bukti.";
     }
   }
 
@@ -683,6 +699,9 @@ function getDefaultHint(pattern: TiuPatternId, subPattern: string): string {
     }
     if (subPattern === "hubungan-variabel-x-dan-y") {
       return "Sederhanakan nilai X dan Y terlebih dahulu, serta waspadai persamaan kuadrat atau pertidaksamaan terbuka yang membuat hubungan tidak dapat ditentukan.";
+    }
+    if (subPattern === "perbandingan-tiga-kuantitas") {
+      return "Samakan satuan atau bentuk numerik ketiga kuantitas (P, Q, dan R) terlebih dahulu, lalu urutkan secara berpasangan dan uji kasus batas jika ada variabel bebas.";
     }
     if (subPattern === "kecukupan-data") {
       return "Uji pernyataan (1) secara terpisah lalu pernyataan (2) secara terpisah (lupakan dulu (1)!); baru gabungkan keduanya jika masing-masing belum memberi satu jawaban tunggal.";
@@ -765,14 +784,11 @@ function getDefaultHint(pattern: TiuPatternId, subPattern: string): string {
     if (subPattern === "analogi-gambar") {
       return "Fokus pada satu elemen patokan (sudut panah, jumlah sisi, warna, atau titik pojok) dari Gambar 1 ke 2 lalu terapkan ke Gambar 3.";
     }
-    if (subPattern === "ketidaksamaan-gambar") {
-      return "Cari kaidah mayoritas pada 4 opsi (misal jumlah sisi = jumlah titik, atau arah relatif titik pojok saat diputar) untuk menemukan 1 gambar yang menyimpang.";
-    }
     if (subPattern === "serial-gambar") {
       return "Amati pergerakan bertahap tiap elemen dari kotak 1 hingga 4 (perputaran sudut, pergeseran titik sudut, dan selang-seling warna).";
     }
-    if (subPattern === "matriks-dan-komposisi") {
-      return "Pastikan setiap baris memiliki kelengkapan tiga bentuk, tiga jenis arsiran, dan tiga simbol dalam tanpa pengulangan.";
+    if (subPattern === "penalaran-matriks") {
+      return "Baca matriks 3×3 dari dua sudut pandang—mendatar per baris dan menegak per kolom—untuk melacak aturan bentuk, arsiran, rotasi, simbol dalam, atau jumlah titik.";
     }
     if (subPattern === "rotasi-dan-pencerminan") {
       return "Lacak posisi titik sudut terlebih dahulu saat kotak diputar atau dicerminkan untuk langsung menyingkirkan opsi pengecoh.";

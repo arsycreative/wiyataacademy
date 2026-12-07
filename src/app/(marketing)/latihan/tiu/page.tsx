@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Latihan Soal TIU — SKD CPNS",
   description:
-    "Latihan dan review bank soal TIU SKD CPNS sesuai FR BKN terbaru: Silogisme & Penalaran Induktif, Analitis (Urutan, Duduk & Tabel), Hitung Cepat, Kecukupan Data, Optimasi Biaya, Deret Angka, dan Figural.",
+    "Latihan dan review bank soal TIU SKD CPNS sesuai KepmenPANRB No. 674/2026: Penalaran Induktif, Silogisme, Analitis, Hitung Cepat, Perbandingan Kuantitatif (2–3 Data), Deret Angka, dan Figural (termasuk Penalaran Matriks 3×3).",
 };
 
 type TiuPracticePageProps = {

@@ -6,7 +6,6 @@ import {
   TIU_PATTERN_IDS,
 } from "@/modules/question-bank/domain/question";
 import {
-  analogiKataQuestions,
   analisisTabelQuestions,
   deretAngkaQuestions,
   figuralQuestions,
@@ -14,6 +13,7 @@ import {
   getQuestionsByPattern,
   hitungCepatQuestions,
   penalaranAnalitisMelingkarQuestions,
+  penalaranInduktifQuestions,
   perbandinganKuantitatifQuestions,
   silogismeQuestions,
   sinonimAntonimAkronimQuestions,
@@ -60,32 +60,35 @@ describe("TIU question bank", () => {
     }
   });
 
-  it("contains 150 questions for analogi-kata (30 per sub-pattern)", () => {
-    expect(analogiKataQuestions).toHaveLength(150);
+  it("contains 60 questions for penalaran-induktif across 4 KepmenPANRB 674/2026 sub-patterns", () => {
+    expect(penalaranInduktifQuestions).toHaveLength(60);
 
-    const expectedSubPatterns = [
-      "fungsi",
-      "sebab-akibat",
-      "bagian-utuh",
-      "profesi-bidang",
-      "urutan-intensitas",
-    ] as const;
+    const expectedSubPatterns: Record<string, number> = {
+      "generalisasi-pola-dan-fakta": 15,
+      "tren-dan-prediksi-probabilistik": 10,
+      "analogi-induktif-dan-prinsip-umum": 15,
+      "evaluasi-kekuatan-argumen-induktif": 20,
+    };
 
-    for (const subPattern of expectedSubPatterns) {
+    for (const [subPattern, expectedCount] of Object.entries(expectedSubPatterns)) {
       expect(
-        getQuestionsByPattern("analogi-kata", { subPattern }),
-      ).toHaveLength(30);
+        getQuestionsByPattern("penalaran-induktif", { subPattern }),
+      ).toHaveLength(expectedCount);
     }
 
     for (const difficulty of DIFFICULTIES) {
       expect(
-        getQuestionsByPattern("analogi-kata", { difficulty }).length,
+        getQuestionsByPattern("penalaran-induktif", { difficulty }).length,
       ).toBeGreaterThan(0);
+    }
+
+    for (const question of penalaranInduktifQuestions) {
+      expect(question.explanation).not.toMatch(/\b(?:opsi|pilihan|jawaban)\s+[A-E]\b/i);
     }
   });
 
-  it("contains 170 questions for silogisme (30 per deduktif sub-pattern + 20 penalaran-induktif)", () => {
-    expect(silogismeQuestions).toHaveLength(170);
+  it("contains 150 questions for silogisme deduktif (30 per sub-pattern)", () => {
+    expect(silogismeQuestions).toHaveLength(150);
 
     const expectedSubPatterns: Record<string, number> = {
       "modus-ponens": 30,
@@ -93,7 +96,6 @@ describe("TIU question bank", () => {
       "silogisme-hipotesis": 30,
       "silogisme-kategoris": 30,
       "ekuivalensi-dan-ingkaran": 30,
-      "penalaran-induktif": 20,
     };
 
     for (const [subPattern, expectedCount] of Object.entries(expectedSubPatterns)) {
@@ -134,8 +136,8 @@ describe("TIU question bank", () => {
     }
   });
 
-  it("contains 190 questions for perbandingan-kuantitatif (incl. 20 kecukupan-data & 20 optimasi-biaya)", () => {
-    expect(perbandinganKuantitatifQuestions).toHaveLength(190);
+  it("contains 220 questions for perbandingan-kuantitatif (incl. 30 perbandingan-tiga-kuantitas, 20 kecukupan-data & 20 optimasi-biaya)", () => {
+    expect(perbandinganKuantitatifQuestions).toHaveLength(220);
 
     const expectedSubPatterns: Record<string, number> = {
       "perbandingan-senilai": 30,
@@ -143,6 +145,7 @@ describe("TIU question bank", () => {
       "proyek-dan-pekerjaan-gabungan": 30,
       "kecepatan-jarak-dan-waktu": 30,
       "hubungan-variabel-x-dan-y": 30,
+      "perbandingan-tiga-kuantitas": 30,
       "kecukupan-data": 20,
       "optimasi-biaya": 20,
     };
@@ -237,21 +240,20 @@ describe("TIU question bank", () => {
     }
   });
 
-  it("contains 150 questions for figural (30 per sub-pattern)", () => {
+  it("contains 150 questions for figural without ketidaksamaan-gambar (incl. 60 penalaran-matriks 3x3)", () => {
     expect(figuralQuestions).toHaveLength(150);
 
-    const expectedSubPatterns = [
-      "analogi-gambar",
-      "ketidaksamaan-gambar",
-      "serial-gambar",
-      "matriks-dan-komposisi",
-      "rotasi-dan-pencerminan",
-    ] as const;
+    const expectedSubPatterns: Record<string, number> = {
+      "analogi-gambar": 30,
+      "serial-gambar": 30,
+      "penalaran-matriks": 60,
+      "rotasi-dan-pencerminan": 30,
+    };
 
-    for (const subPattern of expectedSubPatterns) {
+    for (const [subPattern, expectedCount] of Object.entries(expectedSubPatterns)) {
       expect(
         getQuestionsByPattern("figural", { subPattern }),
-      ).toHaveLength(30);
+      ).toHaveLength(expectedCount);
     }
 
     for (const difficulty of DIFFICULTIES) {
@@ -278,14 +280,14 @@ describe("TIU question bank", () => {
       total: 460,
     });
     expect(stats[1]).toMatchObject({
-      id: "analogi-kata",
+      id: "penalaran-induktif",
       order: 2,
-      total: 150,
+      total: 60,
     });
     expect(stats[2]).toMatchObject({
       id: "silogisme",
       order: 3,
-      total: 170,
+      total: 150,
     });
     expect(stats[3]).toMatchObject({
       id: "hitung-cepat",
@@ -295,7 +297,7 @@ describe("TIU question bank", () => {
     expect(stats[4]).toMatchObject({
       id: "perbandingan-kuantitatif",
       order: 5,
-      total: 190,
+      total: 220,
     });
     expect(stats[5]).toMatchObject({
       id: "penalaran-analitis-melingkar",
