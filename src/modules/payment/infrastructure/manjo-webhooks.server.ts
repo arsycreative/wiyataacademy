@@ -1,7 +1,11 @@
 import "server-only";
 
 import { NextRequest, NextResponse } from "next/server";
-import { verifyManjoQrisWebhookSignature } from "@/lib/manjo";
+import {
+  issueManjoInboundB2bToken,
+  verifyManjoB2bSignature,
+  verifyManjoQrisWebhookSignature,
+} from "@/lib/manjo";
 import {
   mapManjoQrisStatus,
   mapManjoVaStatus,
@@ -167,6 +171,96 @@ export async function handleManjoVaCallback(body: Record<string, unknown>) {
 }
 
 /**
+ * Handler untuk permintaan Access Token B2B inbound dari server Manjo (SNAP BI Service Code 73)
+ * sebelum Manjo mengirimkan QRIS MPM Payment Notification.
+ * Endpoint: POST /v1.0/access-token/b2b
+ */
+export async function handleManjoSnapB2bTokenRequest(
+  req: NextRequest,
+  body: Record<string, unknown>,
+) {
+  const clientKey = req.headers.get("x-client-key")?.trim() ?? "";
+  const timestamp = req.headers.get("x-timestamp")?.trim() ?? "";
+  const signature = req.headers.get("x-signature")?.trim() ?? "";
+  const grantType = typeof body.grantType === "string" ? body.grantType.trim() : "";
+
+  if (!clientKey || !timestamp || !signature) {
+    console.warn("[Manjo B2B Token] Missing required SNAP headers", {
+      hasClientKey: Boolean(clientKey),
+      hasTimestamp: Boolean(timestamp),
+      hasSignature: Boolean(signature),
+    });
+    return NextResponse.json(
+      {
+        responseCode: "4007302",
+        responseMessage: "Invalid Mandatory Field",
+      },
+      { status: 400 },
+    );
+  }
+
+  if (grantType && grantType !== "client_credentials") {
+    return NextResponse.json(
+      {
+        responseCode: "4007301",
+        responseMessage: "Unsupported grantType",
+      },
+      { status: 400 },
+    );
+  }
+
+  const expectedClientKey = process.env.MANJO_QRIS_CLIENT_KEY?.trim();
+  const expectedPartnerId = process.env.MANJO_QRIS_PARTNER_ID?.trim();
+  const allowedKeys = [expectedClientKey, expectedPartnerId].filter(Boolean);
+  if (allowedKeys.length > 0 && !allowedKeys.includes(clientKey)) {
+    console.warn("[Manjo B2B Token] Unknown X-CLIENT-KEY:", clientKey);
+    return NextResponse.json(
+      {
+        responseCode: "4017300",
+        responseMessage: "Unauthorized. Unknown Client",
+      },
+      { status: 401 },
+    );
+  }
+
+  const signatureOk = verifyManjoB2bSignature({
+    clientKey,
+    timestamp,
+    receivedSignature: signature,
+  });
+
+  if (!signatureOk) {
+    console.warn("[Manjo B2B Token] Invalid asymmetric X-SIGNATURE", {
+      clientKey,
+      timestamp,
+      sigLen: signature.length,
+    });
+    return NextResponse.json(
+      {
+        responseCode: "4017300",
+        responseMessage: "Unauthorized. Invalid Signature",
+      },
+      { status: 401 },
+    );
+  }
+
+  const ttlSeconds = 900;
+  const accessToken = issueManjoInboundB2bToken(clientKey, ttlSeconds);
+
+  console.info("[Manjo B2B Token] Issued B2B token for inbound notify", {
+    clientKey,
+  });
+
+  return NextResponse.json({
+    responseCode: "2007300",
+    responseMessage: "Successful",
+    accessToken,
+    tokenType: "Bearer",
+    expiresIn: String(ttlSeconds),
+  });
+}
+
+/**
  * Handler bersama untuk Manjo QRIS MPM Payment Notification (SNAP BI Service Code 52).
  * Docs: https://docs.manjo.co.id/docs/qris/api-payment-notification
  */
@@ -186,6 +280,7 @@ export async function handleManjoQrisNotify(
       req.nextUrl.pathname,
       "/v1.0/qr/qr-mpm-notify",
       "/api/v1.0/qr/qr-mpm-notify",
+      "/api/payment/manjo/qris-notify",
     ];
     const verified = candidatePaths.some((endpointPath) =>
       verifyManjoQrisWebhookSignature({
@@ -200,7 +295,11 @@ export async function handleManjoQrisNotify(
     );
 
     if (!verified) {
-      console.warn("[Manjo QRIS Notify] Invalid X-SIGNATURE");
+      console.warn("[Manjo QRIS Notify] Invalid X-SIGNATURE", {
+        pathname: req.nextUrl.pathname,
+        timestamp,
+        hasToken: Boolean(accessToken),
+      });
       return NextResponse.json(
         {
           responseCode: "4015200",

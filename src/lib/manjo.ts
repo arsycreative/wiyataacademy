@@ -297,6 +297,92 @@ export async function createManjoDynamicVa(
 // 2. MANJO QRIS MPM (SNAP BI) — Asymmetric B2B Auth + HMAC-SHA512 Service Sign
 // ---------------------------------------------------------------------------
 
+const DEFAULT_MANJO_UAT_SERVER_PUBLIC_KEY_PEM = [
+  "-----BEGIN PUBLIC KEY-----",
+  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAufP9PCdWjnbyhOjaUg2E",
+  "Foa/IwLfnR4cwG+zAe8xN+mW4UvU1KFdwm38aRmZGZbnCC3qZ5uBwLcNumwrd0yL",
+  "yuXy7MDLOrJoSD5zZIFy7awBNB4w90xr2aOd4wqjjrfpGxLQw3spsomA2gO//WOF",
+  "M/phvOt2ZFNyHGL1VIgpaabEdkhuQGds1jZtDef6ftKWZSPxLgSF+oHq+87UTUAu",
+  "Lmdm+qFO+0QYRzJEioi80hrPcNYhM7z6AFvxbwT6R/64/d+PaaA0S37SGtD9SYRU",
+  "5AoQqc49LX/tmGroDaX+RO5dlKNkJpG53g1ehfJVl0PFAj1dGuBUI7CTeRF8j6RV",
+  "BQIDAQAB",
+  "-----END PUBLIC KEY-----",
+].join("\n");
+
+export function getManjoServerPublicKeyPem(): string {
+  const b64 = process.env.MANJO_QRIS_SERVER_PUBLIC_KEY_BASE64?.trim();
+  if (b64) {
+    try {
+      return Buffer.from(b64, "base64").toString("utf8").trim();
+    } catch {
+      return "";
+    }
+  }
+  const raw = process.env.MANJO_QRIS_SERVER_PUBLIC_KEY?.trim();
+  if (raw) {
+    return raw.replace(/\\n/g, "\n").trim();
+  }
+  return isManjoProduction() ? "" : DEFAULT_MANJO_UAT_SERVER_PUBLIC_KEY_PEM;
+}
+
+/**
+ * Verifikasi X-SIGNATURE asimetris (RSA-SHA256) saat Manjo memanggil
+ * endpoint merchant POST /v1.0/access-token/b2b sebelum mengirim QRIS Notify.
+ * Mendukung encoding hex maupun base64.
+ */
+export function verifyManjoB2bSignature(params: {
+  clientKey: string;
+  timestamp: string;
+  receivedSignature: string;
+  publicKeyPem?: string;
+}): boolean {
+  const pubKey = params.publicKeyPem ?? getManjoServerPublicKeyPem();
+  const sig = params.receivedSignature.trim();
+  if (!pubKey || !params.clientKey || !params.timestamp || !sig) return false;
+
+  const stringToSign = `${params.clientKey}|${params.timestamp}`;
+
+  const tryVerify = (buf: Buffer) => {
+    try {
+      const verifier = crypto.createVerify("RSA-SHA256");
+      verifier.update(stringToSign, "utf8");
+      verifier.end();
+      return verifier.verify(pubKey, buf);
+    } catch {
+      return false;
+    }
+  };
+
+  // Coba hex terlebih dahulu (format utama Manjo), lalu fallback base64 (standar SNAP BI)
+  if (/^[0-9a-fA-F]+$/.test(sig) && sig.length % 2 === 0) {
+    if (tryVerify(Buffer.from(sig, "hex"))) return true;
+  }
+  return tryVerify(Buffer.from(sig, "base64"));
+}
+
+/**
+ * Menerbitkan access token B2B stateless untuk autentikasi inbound SNAP BI Notify dari Manjo.
+ */
+export function issueManjoInboundB2bToken(
+  clientKey: string,
+  ttlSeconds = 900,
+  secretOverride?: string,
+): string {
+  const secret =
+    secretOverride ?? process.env.MANJO_QRIS_CLIENT_SECRET?.trim() ?? "wiyata-manjo-b2b";
+  const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
+  const nonce = crypto.randomBytes(12).toString("hex");
+  const payload = Buffer.from(
+    JSON.stringify({ sub: clientKey, exp, nonce }),
+    "utf8",
+  ).toString("base64url");
+  const mac = crypto
+    .createHmac("sha256", secret)
+    .update(payload, "utf8")
+    .digest("base64url");
+  return `${payload}.${mac}`;
+}
+
 /**
  * Signature Asimetris (RSASSA-PKCS1-v1_5 SHA-256) untuk Access Token B2B.
  * Spec Manjo: stringToSign = X-CLIENT-KEY + "|" + X-TIMESTAMP

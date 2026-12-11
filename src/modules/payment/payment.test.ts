@@ -4,8 +4,10 @@ import crypto from "crypto";
 import {
   formatManjoAmountDecimal,
   formatManjoTimestamp,
+  issueManjoInboundB2bToken,
   signManjoB2bToken,
   signManjoSnapService,
+  verifyManjoB2bSignature,
   verifyManjoQrisWebhookSignature,
 } from "@/lib/manjo";
 import { PRODUCTS, getProduct } from "@/modules/payment/domain/products";
@@ -77,6 +79,35 @@ describe("Manjo Cryptography & Formatting", () => {
     verifier.update(`${clientKey}|${timestamp}`, "utf8");
     verifier.end();
     expect(verifier.verify(publicKey, Buffer.from(sigHex, "hex"))).toBe(true);
+
+    // Inbound B2B signature verification supports both hex and base64 encodings
+    expect(
+      verifyManjoB2bSignature({
+        clientKey,
+        timestamp,
+        receivedSignature: sigHex,
+        publicKeyPem: publicKey,
+      }),
+    ).toBe(true);
+    expect(
+      verifyManjoB2bSignature({
+        clientKey,
+        timestamp,
+        receivedSignature: Buffer.from(sigHex, "hex").toString("base64"),
+        publicKeyPem: publicKey,
+      }),
+    ).toBe(true);
+    expect(
+      verifyManjoB2bSignature({
+        clientKey,
+        timestamp,
+        receivedSignature: "deadbeef",
+        publicKeyPem: publicKey,
+      }),
+    ).toBe(false);
+
+    const token = issueManjoInboundB2bToken(clientKey, 900, "test-secret");
+    expect(token.split(".")).toHaveLength(2);
   });
 
   it("signs and verifies QRIS SNAP HMAC-SHA512 webhook signature", () => {
