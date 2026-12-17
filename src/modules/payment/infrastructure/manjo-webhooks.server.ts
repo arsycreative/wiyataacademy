@@ -2,6 +2,7 @@ import "server-only";
 
 import { NextRequest, NextResponse } from "next/server";
 import {
+  isManjoProduction,
   issueManjoInboundB2bToken,
   verifyManjoB2bSignature,
   verifyManjoQrisWebhookSignature,
@@ -270,28 +271,37 @@ export async function handleManjoQrisNotify(
   body: Record<string, unknown>,
 ) {
   const clientSecret = process.env.MANJO_QRIS_CLIENT_SECRET?.trim();
+  const aspiDevSecret = !isManjoProduction()
+    ? process.env.ASPI_DEVSITE_CLIENT_SECRET?.trim()
+    : undefined;
   const signature = req.headers.get("x-signature") ?? "";
   const timestamp = req.headers.get("x-timestamp") ?? "";
   const authHeader = req.headers.get("authorization") ?? "";
   const accessToken = authHeader.replace(/^Bearer\s+/i, "").trim();
 
-  if (clientSecret && signature) {
+  const secretsToTry = [clientSecret, aspiDevSecret].filter(
+    (s): s is string => Boolean(s),
+  );
+
+  if (secretsToTry.length > 0 && signature) {
     const candidatePaths = [
       req.nextUrl.pathname,
       "/v1.0/qr/qr-mpm-notify",
       "/api/v1.0/qr/qr-mpm-notify",
       "/api/payment/manjo/qris-notify",
     ];
-    const verified = candidatePaths.some((endpointPath) =>
-      verifyManjoQrisWebhookSignature({
-        httpMethod: "POST",
-        endpointPath,
-        accessToken,
-        rawOrMinifiedBody: rawBody,
-        timestamp,
-        receivedSignature: signature,
-        clientSecret,
-      }),
+    const verified = secretsToTry.some((secret) =>
+      candidatePaths.some((endpointPath) =>
+        verifyManjoQrisWebhookSignature({
+          httpMethod: "POST",
+          endpointPath,
+          accessToken,
+          rawOrMinifiedBody: rawBody,
+          timestamp,
+          receivedSignature: signature,
+          clientSecret: secret,
+        }),
+      ),
     );
 
     if (!verified) {
@@ -308,6 +318,51 @@ export async function handleManjoQrisNotify(
         { status: 401 },
       );
     }
+  }
+
+  // Validasi format field SNAP BI (Service Code 52 -> 4005200 Invalid Field Format)
+  if (
+    timestamp &&
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(
+      timestamp.trim(),
+    )
+  ) {
+    return NextResponse.json(
+      {
+        responseCode: "4005200",
+        responseMessage: "Invalid Field Format X-TIMESTAMP",
+      },
+      { status: 400 },
+    );
+  }
+
+  if (body.amount !== undefined) {
+    const amt = body.amount as Record<string, unknown> | null;
+    const val = typeof amt?.value === "string" ? amt.value.trim() : "";
+    const cur = typeof amt?.currency === "string" ? amt.currency.trim() : "";
+    if (!amt || typeof amt !== "object" || !/^\d+\.\d{2}$/.test(val) || !/^[A-Z]{3}$/.test(cur)) {
+      return NextResponse.json(
+        {
+          responseCode: "4005200",
+          responseMessage: "Invalid Field Format amount",
+        },
+        { status: 400 },
+      );
+    }
+  }
+
+  if (
+    body.latestTransactionStatus !== undefined &&
+    (typeof body.latestTransactionStatus !== "string" ||
+      !/^\d{2}$/.test(body.latestTransactionStatus.trim()))
+  ) {
+    return NextResponse.json(
+      {
+        responseCode: "4005200",
+        responseMessage: "Invalid Field Format latestTransactionStatus",
+      },
+      { status: 400 },
+    );
   }
 
   const partnerRefNo =
@@ -334,6 +389,14 @@ export async function handleManjoQrisNotify(
     (originalRefNo ? await getOrderByGatewayTrxId(originalRefNo) : null);
 
   if (!order) {
+    // Pada environment UAT/devsite, izinkan simulasi ASPI Client Simulator dengan dummy referenceNo
+    if (!isManjoProduction() && !partnerRefNo.startsWith("WIYATA-")) {
+      return NextResponse.json({
+        responseCode: "2005200",
+        responseMessage: "Request has been processed successfully",
+      });
+    }
+
     console.warn("[Manjo QRIS Notify] Order not found:", {
       partnerRefNo,
       originalRefNo,
